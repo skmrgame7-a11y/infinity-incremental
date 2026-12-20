@@ -1,0 +1,1018 @@
+<!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="icon" href="./icon-192.png"><meta name="theme-color" content="#090c14"><meta name="apple-mobile-web-app-capable" content="yes"><title>∞ Incremental</title>
+<style>
+html,body,main,section,article,nav,dialog,summary,button *{touch-action:manipulation}
+
+*{box-sizing:border-box}body{margin:0;background:#090c14;color:#eff6ff;font:14px system-ui;font-variant-numeric:tabular-nums}main{max-width:540px;margin:auto;padding:16px}header,article,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:7px}header{letter-spacing:2px;font:bold 14px monospace}strong{font: bold 32px Arial;color:#58e9dc;vertical-align:middle}small,footer{color:#9daac2;font-size:12px}button{border:1px solid #30394f;border-radius:10px;background:#171e30;color:inherit;padding:10px;font:inherit;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}button:active{transform:scale(.98)}button:disabled{opacity:.52;cursor:default}button.on,.buy:enabled{background:#66edda;color:#042a29;font-weight:bold}#tap{display:block;position:relative;overflow:hidden;width:100%;margin:15px 0;background:radial-gradient(ellipse,#193e50 0%,#10192b 60%,#101524);border-radius:20px;height:196px;touch-action:pinch-zoom}svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#tap div{position:relative;text-shadow:0 2px 8px #091822}#num{font:bold clamp(34px,10vw,52px) monospace;letter-spacing:-2px;margin:7px 0}#speed,#gem{color:#71f6db}#tip{margin-top:18px;font-size:12px;color:#b7d5df}nav{margin:16px 0}nav button{flex:1;border:0;border-radius:0;border-bottom:2px solid #252c40;background:none;color:#98a6be}nav .active{border-color:#60ecd9;color:white}article{background:#111725;padding:12px;margin:7px 0;border-radius:13px;min-height:74px}article div{flex:1}article small{display:block;margin-top:4px}i{font: bold 16px monospace;color:var(--c);border:1px solid;border-radius:30% 50%;padding:7px;margin-right:4px}.buy{min-width:88px;font-size:13px}progress{appearance:none;width:100%;height:6px;margin:10px 0;background:#242c40;border:0}progress::-webkit-progress-bar{background:#242c40}progress::-webkit-progress-value{background:linear-gradient(90deg,#66edda,#b89aff)}p,dialog{line-height:1.8;color:#c1cde1}footer{text-align:center;margin:20px}dialog{background:#141c2d;border:1px solid #394661;border-radius:18px;width:min(92%,420px)}dialog::backdrop{background:#050813cd}#warn{color:salmon}#reset{width:100%;background:#c5acff;color:#211335;font-weight:bold}
+#forecast{font-size:12px;color:#b2d3ff;margin-top:6px}#tip{margin-top:9px}#machines article{padding:10px;gap:6px}#machines small{white-space:pre-line;line-height:1.6;color:#b6c4d9}#machines small::first-line{color:#79e5d8}#machines .buy{white-space:pre-line;padding:9px 5px;line-height:1.5}summary{cursor:pointer;color:#7cf2df}details p{font-size:13px}nav button{padding:10px 3px}@media(max-width:390px){#machines i{display:none}#machines b{font-size:13px}}
+nav button{padding:10px 1px;font-size:13px}nav button:nth-child(2),nav button:nth-child(3){flex:1.5}#lab article{border-left:3px solid #9384ef}#lab small{line-height:1.6}#lab h3{margin:20px 0 8px}#notice{color:#7af0df;display:block;margin:6px 0}#lab button{padding:9px}input{width:78px;padding:8px;background:#090c14;color:white;border:1px solid #506184;border-radius:8px;font-size:16px}#badges{display:grid;grid-template-columns:1fr 1fr;gap:6px}#badges div{padding:10px;background:#161f31;border-radius:9px;font-size:12px;color:#99a9c3}#badges .done{color:#72edda;background:#123132}nav button{font-size:12px}#paths{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;font-size:12px;margin:16px 0 22px}#paths button{display:block;position:relative;margin:15px auto 0;width:100%;padding:7px 0;white-space:pre-line;line-height:1.55}#paths button:before{content:"";position:absolute;bottom:100%;left:50%;height:16px;width:1px;background:#455675}#paths .open{background:#162d4c;color:#9dd7ff}#paths .done{background:#103636;color:#7bf2ce}#paths .working{background:#3d331a;color:#ffdb73}#paths .locked{color:#8996ac;background:#121724}#paths .chosen{outline:2px solid white;outline-offset:1px}#tree small{line-height:1.6}#tree h3{font-size:15px}#stock{color:#78f5dc}#tree article{border-left:3px solid #68dbcf}#tree button{font-size:12px}html,body{height:100%;overflow:hidden}main{height:100vh;height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 0}main>*{flex:none}header{padding:4px 14px 0}#round{padding:8px 14px}#tap{width:calc(100% - 24px);margin:6px 12px 9px;height:145px;padding:4px;border-radius:15px}#num{font-size:clamp(27px,8.3vw,40px);margin:1px 0;letter-spacing:-1px}#tip,#forecast{margin-top:4px}main>.row{margin:0 14px;font-size:13px}#bar{width:calc(100% - 28px);margin:7px 14px}#notice{margin:2px 14px 5px}#notice:empty{display:none}
+#scroll{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;padding:4px 13px 20px;border-top:1px solid #222b40}
+nav{display:grid;grid-template-columns:repeat(5,1fr);margin:0;gap:0;background:#101524;border-top:1px solid #293348;padding-bottom:env(safe-area-inset-bottom)}nav button{display:grid;justify-items:center;gap:4px;padding:9px 0;font-size:12px;border:0;border-top:2px solid transparent}nav button.active{background:linear-gradient(#183137,transparent);color:#66edda}nav svg{position:static;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+main.compact #tap{height:76px}main.compact #tip,main.compact #forecast,main.compact #tap small{display:none}main.compact #num{font-size:26px}section h3{margin:12px 0 8px}#scroll button{min-height:44px}#scroll input{font-size:16px}#autoTab,#labTab{color:#77ecdb;font-size:12px}#total{text-align:right}
+@media(max-height:700px){#tap{height:108px}#tap small,#tip{display:none}header strong{font-size:26px}nav button{padding:5px 0}}
+@media(max-height:490px){header,#forecast,#notice,#tap small,#tip{display:none}main #tap,main.compact #tap{height:48px}#tap>div{display:flex;align-items:center;justify-content:center;gap:14px}#num{font-size:22px}nav button{display:flex;align-items:center;justify-content:center;min-height:44px}}
+main.researchPage #tap,main.researchPage>.row,main.researchPage>#bar{display:none}
+main.researchPage header span{font-size:0}main.researchPage header span:after{content:'研究室';font:700 17px system-ui;letter-spacing:2px;margin-left:8px}
+#fields{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+#paths{display:block;margin:14px 0}
+#paths .branch:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:18px 14px;position:relative}
+#paths .branch button{margin:0;padding:5px 1px;font-size:13px}
+#paths .branch button:first-child{grid-column:span 2;width:50%;justify-self:center}
+#paths .branch button:first-child:before{display:none}
+#paths .branch button:first-child:after{content:'';height:9px;width:1px;background:#6992bc;position:absolute;left:50%;top:100%}
+#paths .branch button:not(:first-child):before{height:18px;background:#6992bc}
+#paths .branch button:nth-child(2):before,#paths .branch button:nth-child(3):before{height:9px}
+.branch:after{content:'';position:absolute;left:calc(25% - 3px);right:calc(25% - 4px);height:1px;background:#6992bc;top:calc((100% - 54px)/4 + 9px)}
+#tree article:has(#nameTech){position:sticky;bottom:0;box-shadow:0 -6px 14px #090c14;z-index:1}
+#tree h3{margin-top:8px}#tree #paths .branch button{height:54px}
+#fields{grid-template-columns:repeat(5,1fr)}#fields button,#kinds button{padding:6px 0}#kinds{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:9px 0}#kinds button{white-space:pre-line;line-height:1.55}#rare,#produce{color:#c8b5ff}#rare{display:block;margin-top:6px}#tree #repeatBase{padding:7px;min-height:38px}#workHint{display:block;margin:5px 0}#tree details{margin:8px 0 14px}#tree #fee{color:#ffda9d}#trials{display:flex;flex-direction:column;gap:8px;margin:12px 0}#trials article{margin:0}#trials .current{order:-1;border-color:#ffcc76}#trials .passed{order:1;border-color:#67e9d2}#trials .gift,#score{color:#70e6cf}#trials progress{display:block;margin:7px 0}#trials progress[hidden]{display:none}#trials button{min-width:66px}#notice{line-height:1.5}#cosmos[hidden],#epoch[hidden],#aaPanel[hidden],#specialPanel[hidden],article[hidden]{display:none!important}#cosmos small,#scroll small{line-height:1.55}#cosmos details,#road{padding:12px 0;border-bottom:1px solid #273047}#cosmos h3,#power{color:#ffce75}#cosmos button{font-size:12px}#cosmos article,#epoch{border-left:2px solid #b39aff}#epoch b{color:#cbbaff}#ascInfo,#ptGoal{white-space:normal}#pointBar,#roundBar{margin:4px 0}dialog{max-height:85dvh;overflow:auto}#menuTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;position:sticky;top:-4px;background:#090c14;padding:6px 0;z-index:3}#menuTabs button{padding:8px 0}#badges{margin-top:12px}#away h2{color:#71f6db;margin:5px 0 10px;font-size:30px}#away button,#recent,#copies button{width:100%;margin-top:10px}#away button{position:sticky;bottom:0}#savePanel p{font-size:13px}#savePanel>button{margin:10px 0}#toast{position:fixed;bottom:calc(80px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);border:1px solid #559c99;background:#112935;padding:12px;border-radius:12px;width:min(88%,410px);text-align:center;z-index:10;pointer-events:none}.pair{display:flex;justify-content:space-between;gap:6px;font-size:13px;padding:10px 0;color:#adc0d4;border-bottom:1px solid #293347}.pair b{color:#edf6ff;text-align:right}#savePanel #selectFile[hidden]{display:none}#machines .buy{-webkit-touch-callout:none;touch-action:pan-y pinch-zoom}#machines .holding{box-shadow:0 0 0 2px #66edda;opacity:1}#holdHint{display:block;margin:4px 0 8px}#machines .buy{min-width:105px;font-size:12px;font-variant-numeric:tabular-nums;white-space:pre}#machines .buy:disabled{opacity:.75}#machines article div{min-width:0;overflow-wrap:anywhere}#holdHint{color:#a8cdd9}#num{font-size:clamp(24px,8vw,38px)}#lots{display:grid;grid-template-columns:1fr 1fr 1.1fr 1.35fr 1fr;gap:4px;margin:7px 0}#lots button{padding:0;min-width:0;min-height:40px;font-size:13px;background:#192334;color:#afbdd4;border:1px solid #334259;border-radius:9px}#lots button[aria-pressed=true]{background:#68eddb;color:#0b2028;border-color:transparent;font-weight:800}
+.quick{background:#14353b;border:1px solid #36716e;color:#92f6de;font-size:13px;font-weight:700;min-height:40px;padding:7px 9px;white-space:nowrap}
+#jobs{font-size:14px;letter-spacing:0}#randomInfo{display:block;margin:3px 0 7px;font-size:11px}
+@media(max-width:360px){.quick{font-size:12px;padding:6px}#jobs{font-size:12px}}
+</style><main>
+<header><span><strong>∞</strong> INCREMENTAL</span><button id=grove>世界樹</button><button id=round></button></header>
+<button id=tap><svg viewBox="0 0 400 196"><g id=waves fill="none" stroke-width=".8"></g></svg><div><small>保有ポイント</small><div id=num></div><b id=speed></b><div id=forecast></div><div id=tip></div></div></button>
+<div class=row><b id=goal></b><small id=total></small></div><progress id=bar max=1></progress>
+<small id=notice></small><div id=scroll>
+<section><div class=row><small><span id=highest>第10</span> → … → 第2 → 第1 → Pt</small><button class=quick id=buyAll>上位から全購入</button></div><div id=lots role=group aria-label="購入台数"><button>×1</button><button>×10</button><button>×100</button><button>次の10</button><button>MAX</button></div><details><summary>生産の連鎖って？</summary><p>第1機だけがポイントを作ります。第2機は第1機を、第3機は第2機を増やします。第4機以降も同じ仕組みです。</p><p>たとえば強化前の第2機が1台なら、10秒で第1機が0.95台増え、毎秒の収入が0.95 Pt増えます。端数もすぐに生産に参加します。</p><p>10秒後の予測には全段の連鎖を含めます。自動購入を含む新たな購入や強化は含みません。倍率ボーナスに数えるのは購入した台数だけです。</p><p>「上位から全購入」は購入モードに関係なく、上位機から残りPtで買えるだけ順番に購入します。「次の10」は購入済み台数が次の10の倍数になるまで購入します。連鎖で増えた台数は含みません。まとめ買いでは、次の1台の価格とまとめ買いの合計額を表示します。1台ごとに価格が上がります。表示は端数を丸め、購入判定には丸める前の値を使います。</p></details><small id=holdHint>購入ボタンを長押しで連続購入</small><div id=machines></div><small><span id=mult>10台購入ごとに第1機は×2。第2機以降は最初の60台まで×1.6、以降は×1.14。</span></small></section>
+<section hidden><div class=row><h3>自動購入</h3><span id=autoTab></span></div><div class=row><b id=unlock style="color:#71f6db"></b><button id=all></button></div><article><div><b id=level></b><small id=interval></small></div><button class=buy id=upgrade></button></article><small>好きな段から永久解放。解放時に自動でONになります。</small><article><div><b>自動購入の予算</b><small id=budgetHelp></small></div><select id=budget aria-label="自動購入の予算" style="padding:10px;color:#82fada;background:#101b2a;border:1px solid #395360;border-radius:10px;font-size:16px"><option value="0">最大</option><option value="50">50%</option><option value="65">65%</option><option value="75">75%</option></select></article><div id=bots></div><details><summary>購入の順番と速度</summary><p>画面を開いている間、ONの段を最上位機側から順に、各段で残りPtの設定割合まで（初期上限50%、買付で65%、一括調達で75%）使って購入します。不在中も生産は続きます。</p><p>全段共通で10秒 → 5秒 → 2秒 → 1秒 → 0.5秒。強化費用は順に◇10、30、100、300。転生後も解放と速度は残ります。</p></details><h3>自動転生</h3><article><div><label>◇ <input type=number min=1 max=999999 step=1 id=target> 個以上</label><small id=arInfo></small></div><button id=ar></button></article></section>
+<section hidden><div class=row><b id=gem></b><small>永久能力は転生後も有効</small></div><div id=skills></div><p id=next></p><button id=reset></button><p>転生するとポイントと生産機が初期状態に戻ります。未使用のクリスタルと永久能力はすべて残ります。</p><div class=row><h3>上位転生</h3><span id=labTab></span></div><article><div><b id=core></b><small id=ascInfo></small><progress id=roundBar max=5></progress><small id=ptGoal></small><progress id=pointBar max=1></progress></div><button class=buy id=asc>超越</button></article><small>Ptバーは桁数の進み具合です。超越で周回数・Pt・生産機を初期化。結晶核1個につきPt生産×3。クリスタルと全ての永久強化は残ります。</small><details id=road><summary>超越の解放一覧</summary><div id=milestones></div></details>
+<div id=cosmos>
+<h3>結晶炉</h3><article><div><b id=power></b><small id=flow></small></div><button id=convert>60秒分を貯蔵</button></article>
+<div class=row><small id=bank></small><button id=warp>時間を使う</button></div>
+<small>不在時間の10%を貯蔵。1回最大10分、生産と研究を進めます。自動購入・転生・発電は対象外。</small>
+<div id=plants></div>
+<details id=modePanel><summary>超越チャレンジ</summary><p>挑戦開始で今周のPtと生産機を初期化。通常転生は可能。自動転生・自動超越は停止します。孤独以外は制約下で超越すると達成。</p><div id=modes></div></details>
+<article id=aaPanel><div><b>自動超越</b><small>画面表示中に条件を満たすと超越。自動転生もONなら5回で通常転生を止めてPtを貯めます。結晶核15個で自動超越と自動転生を停止。</small></div><button id=aa></button></article>
+<article id=specialPanel><div><b id=specialName></b><small id=specialText></small></div><button id=experiment></button></article>
+<details id=starPanel><summary>生産機の限界突破</summary><p>★1 生産×2、★2 価格上昇率25→24%、★3 10台ごとの倍率を強化、★4 上からの供給×2、★5 さらに一段下にも同量を供給。第1機は★5でPt生産×5、第11機は★4で生産×2。</p><div id=stars></div></details>
+</div>
+<article id=epoch><div><b id=era></b><small id=eraInfo></small></div><button id=genesis>創世</button></article>
+</section>
+
+
+
+
+
+
+
+
+
+<section hidden id=tree>
+<div class=row><b id=stock></b><small id=workSlots></small></div><small id=rare></small>
+<small id=slotHint style="display:block;margin-top:6px"></small><div id=kinds></div>
+<article><div><b id=research></b><small id=produce></small><small id=remaining></small><progress id=rp max=1></progress></div><button class=buy id=start>開始</button></article>
+<div class=row><small id=workHint></small><button id=repeatBase style="flex:none"></button></div>
+<details><summary>資材と無限研究の仕組み</summary><p>資材研究は無料。種類ごとにLvが上がり、通常資材の収量が増えます。完了まで枠を使い、不在中も進行します。専門研究とは別枠です。設備増設で2枠、初超越で3枠、初創世で4枠。創世後も枠は維持されます。研究の種類と自動化は再解放が必要です。</p><p>無限研究はLv.2から研究論文、Lv.5から実験結果、Lv.10から革新的発見も消費します。必要数は段階的に増加。還元は通常資材のみです。</p></details>
+<div class=row><h3 id=jobs></h3><button class=quick id=randomTech>空き枠にランダム</button></div><small id=randomInfo></small><div id=running></div>
+<div id=fields></div><div id=paths></div>
+<article><div><b id=nameTech></b><small id=effect></small><small id=fee></small></div><button class=buy id=go></button></article>
+<div class=row><button id=reserve></button><button id=repeat></button></div>
+<p id=plan></p><small id=legacy></small></section>
+<section hidden id=lab><div id=menuTabs><button class=on>挑戦</button><button>実績</button><button>統計</button><button>保存</button></div>
+<div id=challengePanel>
+<div class=row><h3>チャレンジ</h3><b id=score></b></div><small id=rules></small><div id=trials></div></div><div hidden id=achPanel><h3 id=ach></h3><small>1件につきPt生産＋10%。創世後も有効。</small><div id=badges></div></div><div id=statsPanel hidden>
+<button id=recent>前回のオフライン報告</button>
+<h3>通算記録</h3><div id=allTime></div>
+<h3 id=since></h3><div id=stats></div><small>最速転生は計測開始後に始めた通常周回が対象。不在時間を含みます。</small>
+</div>
+<div id=savePanel hidden>
+<div id="offlineState" role="status"></div><h3>バックアップ</h3>
+<p>このブラウザに5秒ごとに保存。約5分ごとに自動バックアップを2世代残します。</p>
+<div class=row><button class=on id=manualSave>今の状態を残す</button><button id=download>ファイル保存</button></div>
+<div id=copies></div><button id=loadFile>ファイルから復元</button><input type=file hidden id=selectFile accept=".json,application/json">
+<p id=msg role=status></p><small>端末のサイトデータを消すとバックアップも消えます。別の場所に残すにはファイル保存を使ってください。</small>
+<h3>ゲーム内通知</h3><button id=notifyResearch></button>
+</div>
+</section><footer><span id=warn></span><span id=status></span>　v0.12.0</footer></div><nav aria-label="画面切替"><button class=active aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V10L9 6V10L15 6V10H21V20ZM7 15H8M12 15H13M17 15H18M17 10V3H20V10"/></svg>生産</button><button ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7H18L15 4M18 7L15 10M18 17H6L9 14M6 17L9 20"/></svg>自動化</button><button ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10A8 8 0 1 0 19 16M20 4V10H14M12 9V15M9 12H15"/></svg>転生</button><button ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H15M10 3V10L4 19Q3 21 6 21H18Q21 21 20 19L14 10V3M8 14H16"/></svg>研究</button><button ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6H20M4 12H20M4 18H20"/></svg>メニュー</button></nav>
+<div id=toast hidden role=status></div><dialog id=away><small id=awayTime></small><h2 id=awayPt></h2><div id=awayList></div><small>獲得分は反映済みです。</small><button class=on onclick="this.closest('dialog').close()">続ける</button></dialog><dialog id=modal><h3 id=title></h3><p id=desc></p><div class=row><button onclick="this.closest('dialog').close()">閉じる</button><button class=on id=yes>転生する</button></div></dialog></main>
+<script>
+const $=id=>document.getElementById(id),key='inf-v1',L=Math.log10,Z=-Infinity,A=(a,b)=>a===Z?b:b===Z?a:Math.max(a,b)+L(1+10**-Math.abs(a-b))
+const base=[8,65,800,15000,500000,5e7,5e10,5e14,5e19,5e25,5e33],names=['生産力','初期配備','コスト削減'],colors=['#68eddb','#78bcff','#ad9cff','#ed98d8','#ffc385','#f3dd89','#a2e499','#7dd3ff','#cc94fe','#fcaf95','#6ceaea']
+let s={r:0,g:0,l:[0,0,0]},bulk=false,last=Date.now()
+const offered=[],priceFormat=new Intl.NumberFormat('en-US',{maximumSignificantDigits:6})
+let pending=null
+function pts(x){
+ if(x===Z)return '0'
+ if(x>=-3&&x<6){
+  const v=Number((10**x).toPrecision(6))
+  if(v<1e6)return priceFormat.format(v)
+ }
+ let exp=Math.floor(x),v=Number((10**(x-exp)).toPrecision(5))
+ if(v>=10){exp++;v=1}
+ return v+'e'+exp
+}
+let hold=null,blockedClick=null
+function endHold(cancel=false){
+ const h=hold
+ if(!h)return
+ hold=null
+ clearTimeout(h.timer)
+ h.button.classList.remove('holding')
+ if(cancel||h.started){blockedClick=h.button;pending=null}
+ else pending={...h.offer,until:Date.now()+600}
+ if(h.dirty)save()
+}
+function repeatBuy(h){
+ if(hold!==h)return
+ if(document.hidden||restriction(h.i)||h.bulk!==bulk||!h.button.contains(document.elementFromPoint(h.x,h.y)))return endHold(true)
+ h.started=true
+ h.button.classList.add('holding')
+ sync()
+ const before=s.b[h.i]
+ purchase(h.i,h.bulk,s.p,Infinity,true)
+ if(s.b[h.i]!==before){h.dirty=true;render()}
+ h.timer=setTimeout(()=>repeatBuy(h),125)
+}
+document.addEventListener('pointerdown',e=>{
+ blockedClick=null;pending=null
+ if(hold){endHold(true);return}
+ const b=e.target.closest('#machines .buy')
+ if(!b||b.disabled||!e.isPrimary||e.button!==0)return
+ const i=[...$('machines').children].indexOf(b.parentElement)
+ if(i<0||restriction(i))return
+ const h=hold={button:b,i,bulk,offer:offered[i],id:e.pointerId,x:e.clientX,y:e.clientY}
+ b.setPointerCapture(e.pointerId)
+ h.timer=setTimeout(()=>repeatBuy(h),400)
+},true)
+document.addEventListener('pointermove',e=>{
+ if(hold&&hold.id===e.pointerId&&Math.hypot(e.clientX-hold.x,e.clientY-hold.y)>12)endHold(true)
+},true)
+for(const type of ['pointerup','pointercancel','lostpointercapture']){
+ document.addEventListener(type,e=>{if(hold&&hold.id===e.pointerId)endHold(type!=='pointerup')},true)
+}
+document.addEventListener('click',e=>{
+ if(blockedClick&&e.target===blockedClick&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation();blockedClick=null}
+},true)
+$('machines').addEventListener('contextmenu',e=>{if(e.target.closest('button'))e.preventDefault()})
+$('scroll').addEventListener('scroll',()=>endHold(true),{passive:true})
+window.addEventListener('blur',()=>endHold(true))
+
+function fresh(){endHold(true);pending=null;offered.length=0;if(s.stats)s.stats.round=last;s.p=s.t=Z;s.n=[L(1+(s.cleared&2?5:0)+(s.trial===1?0:5*s.l[1])+(s.trial===2?0:10*(s.lv?.[13]||0)+20*(s.lv?.[25]||0))),...Array(10).fill(Z)];if(s.trial!==2&&s.trial!==4&&s.lv?.[24])s.n[1]=0;s.b=base.map(()=>0)}
+fresh()
+let restoring=false,recovered=false
+try{let v=readCopy(key)
+if(!v&&localStorage.getItem(key)){
+ const rawSave=localStorage.getItem(key)
+ try{localStorage.setItem(key+'-original',rawSave)}catch{}
+ try{
+ const old=JSON.parse(rawSave)
+ if(old&&!old.stats&&Number.isFinite(old.time)&&Number.isFinite(old.r)&&Number.isFinite(old.g)&&Array.isArray(old.n)&&[5,10,11].includes(old.n.length)&&Array.isArray(old.b)&&old.b.length===old.n.length&&old.l?.length===3&&old.n.every(x=>x===null||Number.isFinite(x))&&old.b.every(Number.isFinite))v=old
+ }catch{}
+}
+if(!v){const any=[...['-auto','-older','-manual','-undo','-before']].map(k=>readCopy(key+k)).filter(Boolean).sort((a,b)=>b.time-a.time);if(any.length){v=any[0];recovered=true}}
+if(v){s=v;last=s.time;s.n=s.n.map(x=>x??Z);s.p??=Z;s.t??=Z}}catch{}
+s.auto??=base.map(()=>false)
+const prices=[3,5,10,20,50,65,85,110,140,180,250],seconds=[10,5,2,1,.5],fees=[10,30,100,300]
+s.owned??=base.map((_,i)=>i<5&&i<s.r)
+for(const [k,v] of [['n',Z],['b',0],['auto',false],['owned',false]])while(s[k].length<base.length)s[k].push(v)
+s.gear??=s.r>0?1:0
+s.life??=s.r;s.cores??=0;s.study??=0;s.end??=0;s.tags??=0;s.target??=5;s.ar??=false;s.quest??=false;s.won??=false
+const count=()=>s.owned.filter(Boolean).length
+const trials=[
+ ['手動操業',6,'自動購入を休止。すべて手動で購入','Pt生産 ×2'],
+ ['小さな工場',7,'購入できるのは第1〜3機だけ','各周の開始時に第1機 +5台'],
+ ['偶数の橋',9,'偶数機だけ購入可能。奇数機は連鎖で生産','全機の購入価格 −10%'],
+ ['一機入魂',10,'各段の購入は1台まで。連鎖で増える台数は無制限','第2機以降の生産 +3%'],
+ ['定格運転',13,'10台ごとの生産倍率ボーナスが無効','基礎研究の資材 +10個'],
+ ['資材高騰',16,'すべての生産機の購入価格が10倍','転生ごとにクリスタル +1'],
+ ['最後の三段',10,'第1〜3機のみ購入可能。自動購入と10台ボーナスを休止','Pt生産 ×3']
+]
+s.quest=s.quest===true?1:(s.quest||0)
+s.cleared??=s.won?1:0
+const cleared=id=>!!(s.cleared&(1<<(id-1)))
+const wins=()=>trials.filter((_,i)=>cleared(i+1)).length
+const manual=()=>s.quest===1||s.quest===7
+const fixed=()=>s.quest===5||s.quest===7
+function restriction(i){
+ if(i>=tiers())return '未解放'
+ if(s.trial===4&&i>0)return '購入不可'
+
+ if((s.quest===2||s.quest===7)&&i>2)return '対象外'
+ if(s.quest===3&&i%2===0)return '購入不可'
+ if(s.quest===4&&s.b[i]>=1)return '購入済み'
+ return ''
+}
+
+const tech=[
+ ['出力','Pt生産 ×2'],['軽量化','全機の購入価格 −15%'],['連鎖','第2機以降の生産 ×1.05'],['増幅','Pt生産 ×3'],['生産','各LvでPt生産 ×1.25'],
+ ['買付','自動購入の予算が残高の50% → 65%'],['連続実験','基礎研究の自動再開を解放。完了時に次の研究を開始'],['予約','専門研究を1件予約可能。資材は開始時に消費'],['繰り返し','選んだ無限研究を自動で繰り返す'],['自動制御','各Lvで自動購入間隔を短縮。間隔は元の1/(1+Lv×0.1)、最短0.1秒。さらに各Lvで購入価格 ×0.98'],
+ ['緩和','通常転生の必要Pt −20%'],['精製','転生ごとにクリスタル +1'],['採集','通常転生時に研究資材 +5'],['再起','各周の開始時に第1機 +10台'],['結晶','各Lvで転生時のクリスタル +1'],
+ ['回収','基礎研究の資材 ×2'],['高速化','次から全研究の所要時間 −20%'],['還元','専門研究の完了時に費用の20%を返却（端数切り捨て）'],['並列','専門研究の同時枠が1 → 2'],['研究力','各Lvで資材 +5%（加算）、研究時間を1/(1+√Lv×0.1)に短縮。最短30秒（創世後は1秒）']
+]
+tech.push(['高段駆動','第6〜11機の生産 ×1.1'],['連鎖力','第2機以降の生産を各Lvで +1.5%（加算）'],
+ ['一括調達','自動購入の予算を残高の75%に拡大'],['共同購入','各Lvで第6〜11機の価格 ×0.95'],
+ ['初動','各周の開始時に第2機 +1台'],['再配備','各Lvで周回開始時の第1機 +20台'],
+ ['資材備蓄','基礎研究で毎回資材 +10個'],['発掘','各Lvで基礎研究の資材 +5個'])
+tech.push(['応用解放','応用研究で研究論文を獲得'],['実証解放','実証研究で実験結果を獲得'],['設備増設','初超越前は資材研究を2枠に拡張。応用自動の前提研究'],['大規模解放','大規模研究で革新的発見を獲得'],['応用自動','応用研究を自動で反復'],['大規模自動','大規模研究を自動で反復'],['実証自動','実証研究を自動で反復。実証解放も必要'])
+const branches=[[28,29,30,31,32,33,34],[0,1,2,3,20,4,21],[5,6,7,22,8,23,9],[10,11,12,13,24,14,25],[15,16,17,18,26,19,27]]
+const prereq=[],depth=[]
+for(const [o,a,b,c,d,e,f] of branches){
+ ;[o,a,b,c,d,e,f].forEach((i,k)=>{prereq[i]=[null,o,o,a,b,c,d][k];depth[i]=[0,1,1,2,2,3,3][k]})
+}
+s.oldTimer??=!!s.end&&s.legacy===undefined;s.legacy??=s.study;s.mat??=s.study*10;s.lv??=tech.map(()=>0);s.jobs??=[];s.queue??=-1;s.loop??=-1;s.autoBase??=false
+while(s.lv.length<tech.length)s.lv.push(0)
+s.span??=Math.min(3600,60*(s.study+1))
+const lv=i=>s.lv[i],slots=()=>1+lv(18),infinite=i=>i<28&&depth[i]===3
+const unlocked=i=>(i!==34||lv(29)>0)&&(lv(i)>0||s.jobs.some(j=>j.i===i)||s.queue===i||s.loop===i||(prereq[i]===null?s.study>0:lv(prereq[i])>0))
+const busy=i=>s.jobs.some(j=>j.i===i)
+const price=i=>[5,15,50,100][depth[i]]+40*lv(i)+10*lv(i)**2
+s.era??=0;s.power??=0;s.bank??=0;s.plant??=[0,0,0];s.stars??=base.map(()=>0)
+s.trial??=0;s.medals??=0;s.aa??=false;s.special??=0;s.finish??=0
+const has=n=>s.cores>=n||s.era>0
+const tiers=()=>has(3)?11:10
+const medal=i=>!!(s.medals&(1<<i))
+const energyRate=()=>s.cores*(1+s.plant[0])*(medal(0)?2:1)
+const techLevel=i=>s.trial===2?0:lv(i)
+const stepCost=i=>[60,150,300][i]*(s.plant[i]+1)**2
+const starCost=i=>500*(i+1)*2**s.stars[i]
+const modes=[
+ ['原点回帰','永久能力3種を停止','エネルギー生産 ×2'],
+ ['研究封印','研究による生産倍率・価格割引・初期配備を停止','次から研究時間 −25%'],
+ ['断絶','第6機から第5機への供給が停止','第2〜11機の生産 +5%'],
+ ['孤独','第1機のみで累計1e12 Ptを達成','Pt生産 ×5']
+]
+function startMode(k){
+ sync();if(!has(2)||s.quest||s.trial||medal(k))return
+ s.trial=k+1;fresh();persist();navigate(0);scrollBox.scrollTop=0
+}
+function winSolo(){
+ if(s.trial!==4||s.t<12)return
+ s.medals|=8;s.trial=0;s.stats.round=null;persist()
+}
+function upgradePower(i){
+ sync();let cost=stepCost(i);if(!has(1)||s.power<cost)return
+ s.power-=cost;s.plant[i]++;persist()
+}
+function raise(i){
+ sync();let cost=starCost(i);if(!has(10)||s.stars[i]>=5||s.power<cost)return
+ s.power-=cost;s.stars[i]++;persist()
+}
+function warp(){
+ sync();if(!has(1)||s.bank<1)return
+ const n=Math.min(600,Math.floor(s.bank));s.bank-=n
+ for(const w of [...s.jobs,...s.work])if(w.end)w.end-=n*1000
+ if(s.finish)s.finish-=n*1000
+ last-=n*1000;sync(false,true);persist()
+}
+function genesis(){
+ sync();if(s.cores<15||s.quest||s.trial)return
+ const saved={...s}
+ Object.assign(s,{era:s.era+1,r:0,g:0,l:[0,0,0],cores:0,power:0,plant:[0,0,0],bank:0,stars:base.map(()=>0),special:0,finish:0,study:0,end:0,legacy:0,oldTimer:false,lv:tech.map(()=>0),mat:0,rare:[0,0,0],jobs:[],queue:-1,loop:-1,autoBase:false,work:kinds.map(()=>({level:0,span:0,end:0,auto:false})),aa:false,ar:false})
+ fresh()
+ try{localStorage.setItem(key+'-before',JSON.stringify(saved));s.time=last;localStorage.setItem(key,JSON.stringify(s))}
+ catch{ s=saved;$('warn').textContent='保存できないため創世を中止しました';return }
+ stamp='';schedule();render();navigate(0);scrollBox.scrollTop=0
+}
+
+const speedup=t=>Math.max(s.era?1:30,Math.ceil(t*(medal(1)?.75:1)/4**s.era*(lv(16)?.8:1)/(1+Math.sqrt(lv(19))*.1)))
+const lengthOf=i=>speedup([30,90,300,600][depth[i]]+60*lv(i))
+const yieldBase=()=>Math.floor((10+Math.floor(2*Math.sqrt(s.study)))*(1+lv(15))*(1+.05*lv(19)))+10*lv(26)+5*lv(27)+(cleared(5)?10:0)
+const gap=()=>Math.max(100,seconds[s.gear]*1000/(1+lv(9)*.1))
+const extra=()=>s.era*50+s.plant[2]+lv(11)+lv(14)+(cleared(6)?1:0)
+const clock=t=>(t>=3600?Math.floor(t/3600)+'時間':'')+Math.floor(t%3600/60)+'分'+Math.ceil(t%60)+'秒'
+const kinds=['基礎','応用','実証','大規模'],rare=['研究論文','実験結果','革新的発見']
+s.work??=kinds.map((_,i)=>({level:i?0:s.study,end:i?0:s.end,span:i?0:s.span,auto:i?false:s.autoBase}))
+s.rare??=[0,0,0]
+const openWork=i=>!i||lv([0,28,29,31][i])
+const autoWork=i=>lv([6,32,34,33][i])
+const capacity=()=>s.era>0?4:s.cores>0?3:1+lv(30)
+const activeWork=()=>s.work.filter(w=>w.end).length
+const workTime=i=>speedup([60,600,3600,28800][i])
+const payout=i=>i?Math.floor([0,150,1200,12000][i]*(1+Math.sqrt(s.work[i].level)*.1)*(1+.05*lv(19))):yieldBase()
+function launchWork(i,t){
+ const w=s.work[i]
+ if(!openWork(i)||w.end||activeWork()>=capacity())return
+ w.span=workTime(i);w.end=t+w.span*1000
+}
+function completeWork(t){
+ s.work.forEach((w,i)=>{
+ if(w.end!==t)return
+ const income=payout(i);s.stats.mat+=income;complete(kinds[i]+'研究');if(report){report.mat+=income;if(i)report.rare[i-1]++}s.mat+=income;w.level++;w.end=0
+ if(i)s.rare[i-1]++
+ else{if(s.oldTimer){s.legacy++;s.oldTimer=false}s.study=w.level;s.end=0}
+ })
+}
+const needs=i=>infinite(i)?[Math.ceil(lv(i)/5),Math.floor(lv(i)/4),Math.floor((lv(i)+1)/10)]:[0,0,0]
+const shortage=i=>needs(i).some((n,k)=>s.rare[k]<n)
+function bill(i){
+ return needs(i).map((n,k)=>n?rare[k]+' '+s.rare[k]+'/'+n:'').filter(Boolean).join(' ・ ')
+}
+
+function allowed(i){return i>=0&&unlocked(i)&&!busy(i)&&(!lv(i)||infinite(i))}
+function launch(i,t){
+ if(!allowed(i)||shortage(i)||s.jobs.length>=slots()||s.mat<price(i))return false
+ let cost=price(i),span=lengthOf(i)
+ needs(i).forEach((n,k)=>{s.rare[k]-=n;if(report)report.spent[k]+=n});if(report)report.used+=cost;s.mat-=cost;s.jobs.push({i,cost,span,end:t+span*1000});return true
+}
+function dispatch(t){
+ s.work.forEach((w,i)=>{if(w.auto&&autoWork(i))launchWork(i,t)})
+ if(s.queue>=0){if(!launch(s.queue,t))return;s.queue=-1}
+ if(lv(8)&&s.loop>=0)launch(s.loop,t)
+}
+// Only combine repeats once no production multiplier can change.
+function catchUp(now){
+ if(!report||s.jobs.length||s.finish||s.queue>=0||s.loop>=0||s.oldTimer||
+    s.work.some(w=>!w.end||!w.auto||w.level<1))return false
+ const next=[6,12,20,30,50,75,100,150,200,300].find(v=>v>s.t)
+ const dt=(now-last)/1000
+ if(next&&A(s.t,forecast(dt)+L(dt))>=next-1e-8)return false
+ if(!s.work.every((w,i)=>autoWork(i)&&openWork(i)&&w.span===workTime(i))||capacity()<4)return false
+ step((now-last)/1000);last=now
+ s.work.forEach((w,i)=>{
+   const period=w.span*1000,n=Math.floor((now-w.end)/period)+1
+   if(n<=0)return
+   let income=0
+   for(let k=0;k<n;k++){income+=payout(i);w.level++;if(!i)s.study=w.level}
+   w.end+=period*n;s.mat+=income;s.stats.mat+=income;report.mat+=income
+   s.stats.research+=n
+   const name=kinds[i]+'研究';report.finished[name]=(report.finished[name]||0)+n
+   if(i){s.rare[i-1]+=n;report.rare[i-1]+=n}
+ })
+ return true
+}
+function sync(away=false,virtual=false){
+ const now=Math.max(last,Date.now())
+ if(away&&now-last>=60000)report={dt:(now-last)/1000,pt:Z,mat:0,used:0,power:-s.power,bank:-s.bank,rare:[0,0,0],spent:[0,0,0],finished:{},badges:-tally()}
+ if(!virtual)s.stats[away?'off':'play']+=(now-last)/1000
+ if(!virtual){
+ const dt=(now-last)/1000;s.power+=energyRate()*dt
+ if(away&&has(1))s.bank+=dt*.1
+ }
+ while(true){
+  const t=Math.min(s.finish||Infinity,...s.work.map(w=>w.end||Infinity),...s.jobs.map(j=>j.end))
+  if(t>now)break
+  step((t-last)/1000);last=Math.max(last,t)
+  if(s.finish===t){complete("特殊研究・共鳴");s.special++;s.finish=0}
+  completeWork(t)
+  for(const j of s.jobs)if(j.end===t){complete(tech[j.i][0]);if(lv(17)){const refund=Math.floor(j.cost/5);s.mat+=refund;s.stats.mat+=refund;if(report)report.mat+=refund}s.lv[j.i]++}
+  if(s.jobs.length)s.jobs=s.jobs.filter(j=>j.end>t);award();dispatch(t)
+  if(now-t>60000&&catchUp(now))break
+ }
+ step((now-last)/1000);last=now;award()
+ s.stats.peak=Math.max(s.stats.peak??Z,s.n[0]+rate(0))
+ if(report){
+ report.power+=s.power;report.bank+=s.bank;report.badges+=tally()
+ s.recent=report;report=null
+ if(!document.hidden)showReport()
+ }
+ if(completions.length){toast('研究完了　'+completions.join('・'));completions=[]}
+}
+
+let due=Date.now()+gap()
+function schedule(){due=Date.now()+gap()}
+function toggle(i){if(i>=tiers())return;
+ if(!s.owned[i]){
+  if(s.g<prices[i])return
+  s.g-=prices[i];s.owned[i]=true
+ }
+ s.auto[i]=!s.auto[i];save();render()
+}
+function upgrade(){
+ let cost=fees[s.gear]
+ if(!count()||!cost||s.g<cost)return
+ s.g-=cost;s.gear++;due=Math.min(due,Date.now()+gap());save();render()
+}
+function save(){if(restoring)return;try{s.time=last;localStorage.setItem(key,JSON.stringify(s));rotate();$('status').textContent='自動保存済み'}catch{$('warn').textContent='この環境では保存できません'}}
+s.alerts??=true
+s.stats??={start:last,round:s.time?null:last,pt:null,peak:null,play:0,off:0,best:null,bought:0,gems:0,asc:0,research:0,mat:0}
+const titles=['初めての転生','通算5回転生','1周で100万Pt','1周で1e30 Pt','第5機を購入','自動化を5段解放','初研究完了','手動操業クリア','初めての超越']
+const more=[
+ ...[10,50,100,500].map(n=>['通算転生 '+n+'回',()=>s.life>=n]),
+ ...[12,20,50,75,100,150,200,300].map(n=>['今周 1e'+n+' Pt',()=>s.t>=n]),
+ ...[2,3,5,7,10,15].map(n=>['結晶核 '+n+'個',()=>s.cores>=n]),
+ ...[1,3,7].map(n=>['通常挑戦 '+n+'種',()=>wins()>=n]),
+ ...[1,4].map(n=>['超越挑戦 '+n+'種',()=>s.medals.toString(2).split('1').length-1>=n]),
+ ...[2,6,8,10,11].map(n=>['第'+n+'機を購入',()=>s.b[n-1]>0]),
+ ...[10,11].map(n=>['自動購入 '+n+'段',()=>count()>=n]),
+ ['最速の自動購入',()=>s.gear===4],
+ ...[1,5,15,30].map(n=>['専門研究 '+n+'種',()=>s.lv.filter(Boolean).length>=n]),
+ ...[1,2,3].map(i=>[kinds[i]+'研究を完了',()=>s.work[i].level>0]),
+ ['初めての限界突破',()=>s.stars.some(Boolean)],['★5に到達',()=>s.stars.includes(5)],['初めての創世',()=>s.era>0]
+]
+titles.push(...more.map(x=>x[0]))
+const got=i=>Math.floor(s.tags/2**i)%2===1
+let noticeTimer,report=null,completions=[],previousStats='',firstLoad=true,activeMenu=0
+function toast(text){
+ $('toast').textContent=text;$('toast').hidden=false;clearTimeout(noticeTimer)
+ noticeTimer=setTimeout(()=>$('toast').hidden=true,3800)
+}
+function complete(name){
+ s.stats.research++
+ if(report)report.finished[name]=(report.finished[name]||0)+1
+ else if(s.alerts&&completions.length<10)completions.push(name)
+}
+function elapsedText(seconds){
+ let t=Math.floor(seconds)
+ return (t>=86400?Math.floor(t/86400)+'日 ':'')+(t>=3600?Math.floor(t/3600)%24+'時間 ':'')+(t>=60?Math.floor(t/60)%60+'分 ':'')+t%60+'秒'
+}
+function pairs(id,list){
+ const box=$(id);box.replaceChildren()
+ for(let [label,value] of list){
+ const row=document.createElement('div'),v=document.createElement('b')
+ row.className='pair';row.textContent=label;v.textContent=value;row.append(v);box.append(row)
+ }
+}
+function showReport(){
+ const r=s.recent;if(!r)return
+ $('awayTime').textContent=elapsedText(r.dt)+' の不在中'
+ $('awayPt').textContent='+'+fmt(r.pt??Z)+' Pt'
+ let lines=[['研究資材の獲得（還元含む）','+'+r.mat],['自動研究で消費','−'+r.used],['研究資材の純増減',(r.mat>=r.used?'+':'')+(r.mat-r.used)]]
+ rare.forEach((name,i)=>{if(r.rare[i]||r.spent[i])lines.push([name,'+'+r.rare[i]+' / −'+r.spent[i]])})
+ if(r.power)lines.push(['エネルギー','+'+Math.floor(r.power)],['貯蔵時間','+'+elapsedText(r.bank)])
+ const done=Object.entries(r.finished)
+ if(done.length)lines.push(...done.map(([n,c])=>[n+' 完了',c+'回']))
+ if(r.badges)lines.push(['解除した実績',r.badges+'個'])
+ pairs('awayList',lines)
+ if(!$('away').open)$('away').showModal()
+}
+function showStats(){
+ let st=s.stats
+ $('recent').disabled=!s.recent
+ $('since').textContent=new Date(st.start).toLocaleDateString('ja-JP')+' からの記録'
+ pairs('allTime',[['転生',s.life+'回'],['創世',s.era+'回'],['実績',tally()+' / '+titles.length],['通常チャレンジ',wins()+' / 7']])
+ pairs('stats',[['累計生産量',fmt(st.pt??Z)+' Pt'],['最高毎秒生産量',fmt(st.peak??Z)+' Pt'],['画面を開いた時間',elapsedText(st.play)],['不在時間',elapsedText(st.off)],['最速転生',st.best==null?'未計測':st.best.toFixed(2)+'秒'],['超越',st.asc+'回'],['生産機購入',st.bought.toLocaleString()+'台'],['クリスタル獲得',st.gems.toLocaleString()+'個'],['研究完了',st.research.toLocaleString()+'回'],['研究資材獲得',st.mat.toLocaleString()+'個']])
+}
+function valid(v){
+ const arr=(a,n)=>Array.isArray(a)&&a.length===n,num=x=>Number.isFinite(x)&&x>=0
+ const count=x=>Number.isSafeInteger(x)&&x>=0, log=x=>x===null||Number.isFinite(x)
+ if(!v||![v.p,v.t].every(log)||![v.b,v.l,v.lv,v.rare,v.plant,v.stars].every(a=>Array.isArray(a)&&a.every(count))||v.stars.some(x=>x>5))return false
+ if(![v.auto,v.owned].every(a=>Array.isArray(a)&&a.every(x=>typeof x==='boolean'))||!count(v.gear)||v.gear>4)return false
+ if(![v.power,v.bank].every(num)||![v.era,v.cores,v.life,v.r,v.g,v.tags].every(count))return false
+ if(v.stats!=null&&(!['play','off','bought','gems','asc','research','mat'].every(k=>num(v.stats[k]))||!log(v.stats.pt)||!log(v.stats.peak)))return false
+ return v&&num(v.time)&&v.time>0&&num(v.life)&&num(v.r)&&num(v.g)&&arr(v.n,11)&&arr(v.b,11)&&arr(v.l,3)&&arr(v.owned,11)&&arr(v.auto,11)&&arr(v.stars,11)&&arr(v.lv,35)&&arr(v.rare,3)&&arr(v.plant,3)&&arr(v.work,4)&&v.work.every(w=>w&&num(w.end)&&num(w.level)&&num(w.span))&&Array.isArray(v.jobs)&&v.jobs.length<=2&&v.jobs.every(j=>j&&Number.isInteger(j.i)&&j.i>=0&&j.i<35&&num(j.end)&&j.end>0&&num(j.span)&&num(j.cost))&&Number.isInteger(v.quest)&&v.quest>=0&&v.quest<=7&&num(v.cores)&&num(v.era)&&num(v.tags)&&num(v.mat)&&num(v.finish)&&v.n.every(x=>x===null||Number.isFinite(x))
+}
+function readCopy(k){
+ try{const v=JSON.parse(localStorage.getItem(k));return valid(v)?v:null}catch{return null}
+}
+const backupNames=[['-manual','手動'],['-auto','自動'],['-older','前の自動'],['-undo','復元直前'],['-before','創世直前']]
+function refreshCopies(){
+ $('copies').replaceChildren()
+ for(const [ext,label] of backupNames){
+ const v=readCopy(key+ext);if(!v)continue
+ const b=document.createElement('button');b.textContent=label+' ・ '+new Date(v.time).toLocaleString('ja-JP')+'　復元';b.onclick=()=>confirmCopy(v);$('copies').append(b)
+ }
+ $('notifyResearch').textContent='研究完了通知 '+(s.alerts?'ON':'OFF')
+}
+function confirmCopy(v){
+ ask('この記録に戻す？',new Date(v.time).toLocaleString('ja-JP')+' 時点、通算転生 '+v.life+'回、創世 '+v.era+'回。現在の進行を置き換え、保存からの経過時間を反映します。今の状態は「復元直前」に残ります。','復元する',()=>{
+ try{sync();s.time=last;localStorage.setItem(key+'-undo',JSON.stringify(s));localStorage.setItem(key,JSON.stringify(v));restoring=true;location.reload()}catch{$('msg').textContent='復元できませんでした。保存容量を確認してください。'}
+ })
+}
+function rotate(){
+ const prev=readCopy(key+'-auto')
+ if(prev&&Date.now()-prev.time<300000)return
+ if(prev)localStorage.setItem(key+'-older',JSON.stringify(prev))
+ localStorage.setItem(key+'-auto',JSON.stringify(s))
+}
+
+const tally=()=>s.tags.toString(2).split('1').length-1
+function award(){
+ const values=[s.l.reduce((a,b)=>a+b,0),s.lv.filter(Boolean).length,s.lv.reduce((a,b,i)=>a+(infinite(i)?b:0),0)]
+ if(!s.garden)s.garden=[0,0,0]
+ values.forEach((v,i)=>s.garden[i]=Math.max(s.garden[i],v))
+ const flags=[s.life>0,s.life>=5,s.t>=6,s.t>=30,s.b[4]>0,count()>=5,s.study>0,s.won,s.cores>0]
+const old=s.tags
+ flags.push(...more.map(([,test])=>test()))
+ flags.forEach((ok,i)=>{if(ok&&!got(i))s.tags+=2**i})
+ if(old!==s.tags&&!report&&!firstLoad){const added=titles.filter((_,i)=>got(i)&&Math.floor(old/2**i)%2===0);toast('実績解除　'+added[0]+(added.length>1?' ほか'+(added.length-1)+'件':''))}
+}
+const bonus=()=>30*s.era+s.special+s.plant[1]*L(2)+(medal(3)?L(5):0)+L(1+tally()*.1)+(s.trial===2?0:s.legacy*L(1.5)+lv(0)*L(2)+lv(3)*L(3)+lv(4)*L(1.25))+s.cores*L(3)+(s.won?L(2):0)+(cleared(7)?L(3):0)
+function rate(i){
+ const n=fixed()?0:Math.floor(s.b[i]/10)
+ const star=s.stars[i],boost=(star>=1?L(2):0)+(star>=3?n*L(1.005):0)+(i===10&&star>=4?L(2):0)
+ if(!i)return boost+bonus()+(s.trial===1?0:s.l[0]*L(2))+n*L(2)+(star===5?L(5):0)
+ if(s.trial===3&&i===5)return Z
+ return boost+(s.stars[i-1]>=4?L(2):0)+(medal(2)?L(1.05):0)+L(.095)+(cleared(4)?L(1.03):0)+techLevel(2)*L(1.05)+Math.min(n,6)*L(1.6)+Math.max(0,n-6)*L(1.14)+L(1+.015*techLevel(21))+(i>=5?techLevel(20)*L(1.1):0)
+}
+function earn(x){s.stats.pt=A(s.stats.pt??Z,x);if(report)report.pt=A(report.pt,x);s.p=A(s.p,x);s.t=A(s.t,x)}
+// Integrate the complete production chain over a single time interval.
+function integrate(dt,forecastOnly=false){
+ const rates=base.map((_,i)=>rate(i)),total=[Z,...s.n]
+ let term=total.slice()
+ for(let k=1;k<=tiers();k++){
+  let next=Array(12).fill(Z),factor=L(dt/k)
+  for(let i=0;i<=tiers()-k;i++){
+   const x=term[i+1]+rates[i]+factor
+   next[i]=A(next[i],x)
+   if(i>0&&s.stars[i]===5&&!(s.trial===3&&i===6))next[i-1]=A(next[i-1],x)
+  }
+  for(let i=0;i<next.length;i++)total[i]=A(total[i],next[i])
+  term=next
+ }
+ if(forecastOnly)return total[1]+rates[0]
+ s.n=total.slice(1);earn(total[0])
+}
+function step(dt){if(dt>0)integrate(dt)}
+const fmt=x=>x===Z?'0':x<6?(10**x).toLocaleString('en-US',{maximumFractionDigits:x<2?2:0}):(10**(x%1)).toFixed(2)+'e'+Math.floor(x)
+
+function quote(i,max=bulk,funds=s.p,limit=Infinity){let inc=s.stars[i]>=2?.24:.25,d=L(1+inc),c=(s.quest===6?1:0)+(cleared(3)?L(.9):0)+L(base[i])+d*s.b[i]+(s.trial===1?0:s.l[2]*L(.8))+techLevel(1)*L(.85)+techLevel(9)*L(.98)+(i>=5?techLevel(23)*L(.95):0),k=1
+if(s.quest!==4 && max==='next')k=10-s.b[i]%10
+else if(s.quest!==4 && (max===10||max===100))k=max
+else if(s.quest!==4&&max===true&&funds>=c)k=Math.max(1,Math.floor(A(0,funds-c+L(inc))/d+1e-10))
+k=Math.min(k,limit)
+let cost=n=>c+n*d+L(1-10**(-n*d))-L(inc)
+if(max===true&&k>1&&cost(k)>funds+1e-11)k--
+return [k,k===1?c:cost(k)]}
+function buy(i){
+ const snap=pending?.i===i&&pending.until>=Date.now()?pending:offered[i]
+ pending=null;sync()
+ if(snap&&snap.bulk===bulk&&snap.bought===s.b[i]&&quote(i,bulk,s.p,snap.k)[1]<=snap.c+1e-11){
+  purchase(i,bulk,s.p,snap.k,true)
+ }else if(!snap)purchase(i,bulk,s.p,Infinity,true)
+ else $('holdHint').textContent='購入条件が変わりました。価格を確認して再タップ'
+ render();save()
+}
+function purchase(i,max,funds,limit=Infinity,manualBuy=false){if(restriction(i))return;let [k,c]=quote(i,max,funds,limit);if(funds+1e-11<c)return;s.p=s.p<=c?Z:s.p+L(1-10**(c-s.p));s.n[i]=A(s.n[i],L(k));s.b[i]+=k;s.stats.bought+=k
+ if(manualBuy)$('holdHint').textContent='直前の購入　第'+(i+1)+'機 '+k+'台 ・ '+pts(c)+' Pt'
+}
+$('buyAll').onclick=()=>{
+ endHold(true);pending=null;offered.length=0;sync()
+ let total=0,count=0
+ for(let i=tiers()-1;i>=0;i--){
+  const before=s.b[i]
+  purchase(i,true,s.p)
+  if(s.b[i]>before){count++;total+=s.b[i]-before}
+ }
+ $('holdHint').textContent=total?'上位から全購入　'+count+'種類・計'+total.toLocaleString()+'台':'今買える生産機はありません'
+ if(total)persist();else render()
+}
+const ceiling=()=>lv(22)?75:lv(5)?65:50
+const budgetPct=()=>Math.min(ceiling(),[50,65,75].includes(s.budget)?s.budget:75)
+$('budget').onchange=e=>{s.budget=Number(e.target.value);persist()}
+function automate(){if(manual())return;for(let i=base.length-1;i>=0;i--)if(s.owned[i]&&s.auto[i])purchase(i,true,s.p+L(budgetPct()/100))}
+
+const normal=()=>L(180)+lv(10)*L(.8)+s.r*L(1.5),threshold=()=>s.quest?Math.max(trials[s.quest-1][1],normal()):normal(),raw=()=>Math.max(0,1+Math.floor((s.t-threshold())/2)),reward=()=>raw()?raw()+extra():0
+function rebirth(){sync();if(!reward())return;if(!s.quest&&!s.trial&&s.stats.round!=null)s.stats.best=Math.min(s.stats.best??Infinity,(last-s.stats.round)/1000)
+ s.stats.gems+=reward();s.stats.mat+=5*lv(12);s.g+=reward();s.mat+=5*lv(12);s.r++;s.life++;if(s.quest){s.cleared|=1<<(s.quest-1);s.won=cleared(1);s.quest=0}award();fresh();save();render()}
+function skill(i){sync();let price=s.l[i]+1;if(s.g<price)return;s.g-=price;s.l[i]++;if(i===1&&s.trial!==1)s.n[0]=A(s.n[0],L(5));save();render()}
+function rows(id,list,fn){$(id).innerHTML=list.map((_,i)=>'<article><i style="--c:'+colors[i]+'">'+String(i+1).padStart(2,'0')+'</i><div><b></b><small></small></div><button class=buy></button></article>').join('')
+return [...$(id).children].map((a,i)=>{let b=a.lastChild;b.onclick=()=>fn(i);return (name,info,label,disabled)=>{a.querySelector('b').textContent=name;a.querySelector('small').textContent=info;b.textContent=label;b.disabled=disabled&&hold?.button!==b}})}
+const m=rows('machines',base,buy),h=rows('skills',names,skill)
+const bots=rows('bots',base,toggle);$('upgrade').onclick=upgrade
+const enabled=()=>s.auto.filter(Boolean).length
+$('all').onclick=()=>{const on=enabled()<count();s.auto=base.map((_,i)=>s.owned[i]&&on);render();save()}
+function forecast(seconds){return integrate(seconds,true)}
+const goalCore=()=>50+s.cores*10
+const ready=()=>!s.quest&&s.trial!==4&&s.r>=5&&s.t>=goalCore()
+function persist(){award();save();render()}
+
+function enter(id=1){sync();if(s.trial||s.quest||cleared(id)||!s.life||(id===7&&wins()<6))return;s.quest=id;fresh();persist();navigate(0);scrollBox.scrollTop=0}
+function ascend(){sync();if(!ready())return;if(s.trial)s.medals|=1<<(s.trial-1);s.trial=0;s.stats.asc++;s.cores++;s.r=0;if(s.cores>=15){s.aa=false;s.ar=false};fresh();persist()}
+function autoReset(){if($('away').open)return;if(s.trial||s.quest||$('modal').open)return;if(s.aa&&has(5)&&s.r>=5){if(ready()&&s.cores<15)ascend();return}if(s.ar&&s.life>=5&&!s.quest&&!ready()&&!$('modal').open&&reward()>=s.target)rebirth()}
+
+$('target').value=s.target
+$('target').onchange=e=>{s.target=Math.min(999999,Math.max(1,Math.floor(+e.target.value||1)));e.target.value=s.target;save()}
+$('ar').onclick=()=>{if(s.life>=5){s.ar=!s.ar;persist()}}
+function ask(title,desc,label,action){
+ $('title').textContent=title;$('desc').textContent=desc;$('yes').textContent=label
+ $('yes').onclick=()=>{$('modal').close();action()};$('modal').showModal()
+}
+function challengeClick(id){
+ sync()
+ if(s.quest===id){
+  if(reward())return $('reset').onclick()
+  return ask('挑戦を中止？','現在のPtと生産機を引き継いで通常の周回に戻ります。報酬を獲得するには最初から再挑戦してください。','中止する',()=>{sync();s.quest=0;s.stats.round=null;persist()})
+ }
+ const [name,goal,rule,gift]=trials[id-1]
+ ask(name+'に挑戦？','今のPtと生産機をリセットし、今回の転生報酬は受け取れません。'+rule+'。累計 '+fmt(Math.max(goal,normal()))+' Ptに到達して転生すると「'+gift+'」を永久獲得。','挑戦する',()=>enter(id))
+}
+$('trials').innerHTML=trials.map(([name,goal,rule,gift],i)=>'<article><div><b>0'+(i+1)+'　'+name+'</b><small>'+rule+'</small><small class="gift">'+gift+'</small><progress max="1" aria-label="'+name+' 達成率"></progress><small></small></div><button></button></article>').join('')
+const cards=trials.map((_,i)=>{
+ const el=$('trials').children[i],btn=el.lastChild
+ btn.onclick=()=>challengeClick(i+1)
+ return [el,btn,el.querySelector('progress'),el.firstChild.lastChild]
+})
+let previous=''
+function drawTrials(){
+ const key=[s.quest,s.cleared,s.r,s.life,s.quest?Math.floor(last/250):0,!!reward()].join('/')
+ if(previous===key)return
+ previous=key
+ $('score').textContent=wins()+' / '+trials.length+' 達成'
+ $('rules').textContent=!s.life?'初転生で解放。時間制限はありません。':s.quest?'自動転生を休止中。目標到達後に転生すると永久報酬を獲得。':'目標は各周の転生条件以上。報酬は各1回、超越後も有効。'
+ cards.forEach(([el,b,p,v],i)=>{
+  const id=i+1,done=cleared(id),active=s.quest===id,ok=active&&reward()>0,limit=Math.max(trials[i][1],normal())
+  const pct=done||ok?1:active?Math.min(.99999,10**(s.t-limit)):0
+  el.className=active?'current':done?'passed':''
+  b.disabled=!!(s.trial||done||!s.life||(s.quest&&!active)||(id===7&&wins()<6))
+  b.textContent=done?'達成':ok?'転生':active?'中止':id===7&&wins()<6?'未解放':'挑戦'
+  b.classList.toggle('on',!!ok)
+  p.hidden=!active&&!done;p.value=pct
+  v.textContent=done?'100% ・ 報酬獲得済み':ok?'100% ・ 転生で獲得':active?(pct>0&&pct<.001?'0.1%未満':Math.floor(pct*1000)/10+'%')+'　'+fmt(s.t)+' / '+fmt(limit)+' Pt':id===7&&wins()<6?'他の6種を達成すると解放':'目標 '+fmt(limit)+' Pt'
+ })
+}
+$('asc').onclick=()=>ask('超越して第1周へ？','現在のPtと生産機をリセットし、通常転生のクリスタルの代わりに結晶核を1個獲得します。次の周は第1周の転生条件に戻ります。','超越する',ascend)
+$('badges').innerHTML=titles.map(()=>'<div></div>').join('')
+let shown=-1
+const plantRows=rows('plants',['発電','生産','精製'],upgradePower)
+const starRows=rows('stars',base,raise)
+const modeRows=rows('modes',modes,i=>{
+ if(s.trial===i+1){
+ if(i===3&&s.t>=12)return winSolo()
+ if(i!==3&&ready())return $('asc').onclick()
+ ask('挑戦を中止？','制約を解除し、現周を続けます。','中止する',()=>{sync();s.trial=0;s.stats.round=null;persist()});return}
+ ask(modes[i][0]+'に挑戦？','今周のPtと生産機を初期化します。'+modes[i][1]+'。'+(i===3?'目標到達後にここで受取。':'超越で達成。'),'挑戦する',()=>startMode(i))
+})
+$('aa').onclick=()=>{s.aa=!s.aa;persist()}
+$('convert').onclick=()=>{sync();if(s.power>=120){s.power-=120;s.bank+=60;persist()}}
+$('warp').onclick=warp
+const expCost=()=>1500*(s.special+1)
+$('experiment').onclick=()=>{sync();if(has(7)&&!s.finish&&s.power>=expCost()){s.power-=expCost();s.finish=last+600000;persist()}}
+$('genesis').onclick=()=>ask('創世で次の世界へ？','失うもの：Pt・生産機・周回・クリスタル・永久能力・全研究と資材・結晶核・設備・貯蔵時間・限界突破。残るもの：実績、両チャレンジ報酬、自動購入の解放と速度、通算転生数、超越機能の解放。資材研究は4枠になり、種類と自動化は再解放が必要です。自動転生と自動超越はOFFになります。','恩恵を確認',()=>ask('第'+(s.era+2)+'世界を始める？','創世1回ごとにPt生産×1e30、転生報酬＋50、研究速度×4（最短1秒）。リセットを実行します。','創世を実行',genesis))
+let cosKey=''
+function cosmos(){
+ const k=[Math.floor(last/1000),s.cores,s.power|0,s.era,s.aa,s.trial,s.medals,s.quest,s.special,s.finish,s.bank|0,ready(),s.t>=12].join('/')
+ if(k===cosKey)return;cosKey=k
+ $('milestones').innerHTML=[[1,'結晶炉・時間貯蔵・資材研究3枠'],[2,'超越チャレンジ'],[3,'第11機'],[5,'自動超越'],[7,'特殊研究'],[10,'限界突破'],[15,'創世・資材研究4枠（創世には毎回15核必要）']].map(([n,label])=>'<p>'+((n===15?s.cores>=15:has(n))?'✓':'○')+' '+n+'回　'+label+'</p>').join('')
+ $('cosmos').hidden=!has(1);$('epoch').hidden=!has(1)
+ if(!has(1))return
+ $('power').textContent='⚡ '+Math.floor(s.power).toLocaleString()+'　+'+energyRate()+'/秒'
+ $('flow').textContent='120 ⚡ → 貯蔵60秒';$('convert').disabled=s.power<120
+ $('bank').textContent='貯蔵 '+clock(Math.floor(s.bank));$('warp').disabled=s.bank<1
+ plantRows.forEach((f,i)=>f(['発電設備','生産設備','精製設備'][i]+' Lv.'+s.plant[i],['1核あたり +1 ⚡/秒','Pt生産 ×2','転生報酬 +1個'][i],'⚡ '+stepCost(i),s.power<stepCost(i)))
+ for(const [id,n] of [['modePanel',2],['aaPanel',5],['specialPanel',7],['starPanel',10]])$(id).hidden=!has(n)
+ modeRows.forEach((f,i)=>{const on=s.trial===i+1;f(modes[i][0],modes[i][1]+' ・ '+modes[i][2],medal(i)?'達成':on?(i===3&&s.t>=12?'受取':ready()?'超越':'中止'):'挑戦',!!(medal(i)||s.quest||s.trial&&!on))})
+ $('aa').disabled=s.cores>=15;$('aa').textContent=s.aa?'ON':'OFF';$('aa').classList.toggle('on',s.aa)
+ $('specialName').textContent='特殊研究・共鳴 Lv.'+s.special
+ $('specialText').textContent=s.finish?'残り '+clock(Math.ceil((s.finish-last)/1000)):'独立枠・10分でPt生産 ×10'
+ $('experiment').disabled=!!s.finish||s.power<expCost();$('experiment').textContent=s.finish?'進行中':'⚡ '+expCost()
+ if(has(10))starRows.forEach((f,i)=>f('第'+(i+1)+'機','★ '+s.stars[i]+' / 5',s.stars[i]===5?'MAX':'⚡ '+starCost(i),s.stars[i]===5||s.power<starCost(i)))
+ $('era').textContent='創世 '+s.era+' 回 ・ 結晶核 '+s.cores+'/15'
+ $('eraInfo').textContent='研究・永久能力などを初期化。Pt生産×1e30、転生報酬＋50、研究速度×4。手動限定。'
+ $('genesis').disabled=!!(s.cores<15||s.trial||s.quest)
+}
+
+function lab(){if(activeMenu===2&&previousStats!==Math.floor(last/1000)){previousStats=Math.floor(last/1000);showStats()}
+ $('ar').disabled=s.life<5;$('ar').textContent=s.ar?'ON':'OFF';$('ar').classList.toggle('on',s.ar)
+ $('arInfo').textContent=s.life<5?'通算5回の転生で解放（現在'+s.life+'回）':'画面表示中のみ。挑戦中と超越可能時は停止。'
+ if(!$('lab').hidden)drawTrials()
+ $('core').textContent='結晶核 '+s.cores+' 個　×'+fmt(s.cores*L(3))
+ $('ascInfo').textContent=(s.r>=5?'✓ ':'○ ')+'転生 '+s.r+' / 5回'
+ $('roundBar').value=Math.min(5,s.r)
+ $('ptGoal').textContent=(s.t>=goalCore()?'✓ ':'○ ')+'今周 '+fmt(s.t)+' / 1e'+goalCore()+' Pt'
+ $('pointBar').value=Math.min(1,Math.max(0,s.t/goalCore()))
+ if(!$('skills').parentElement.hidden)cosmos()
+ $('asc').disabled=!ready()
+ if(shown!==s.tags){shown=s.tags;$('ach').textContent='実績 '+tally()+'/'+titles.length+'　Pt生産 +'+tally()*10+'%'
+ titles.forEach((t,i)=>{let x=$('badges').children[i],ok=got(i);x.className=ok?'done':'';x.textContent=(ok?'✓ ':'○ ')+t})}
+}
+let selected=28,stamp=''
+const groups=['資材','生産','自動化','転生','研究']
+$('fields').innerHTML=groups.map(n=>'<button>'+n+'</button>').join('')
+$('paths').innerHTML=branches.map(ids=>'<div class="branch">'+ids.map(i=>'<button id="tech'+i+'"></button>').join('')+'</div>').join('')
+function field(k){
+ groups.forEach((_,j)=>{$('fields').children[j].classList.toggle('on',j===k);$('paths').children[j].hidden=j!==k})
+ selected=branches[k][0];stamp=''
+}
+groups.forEach((_,j)=>$('fields').children[j].onclick=()=>{field(j);treeView()})
+field(0)
+tech.forEach((x,i)=>$('tech'+i).onclick=()=>{selected=i;stamp='';treeView()})
+function eligibleRandom(i){return i!==s.queue&&allowed(i)&&!shortage(i)&&s.mat>=price(i)}
+$('randomTech').onclick=()=>{
+ sync()
+ const started=[]
+ while(s.jobs.length<slots()){
+  const pool=tech.map((_,i)=>i).filter(eligibleRandom)
+  if(!pool.length)break
+  const i=pool[Math.floor(Math.random()*pool.length)]
+  if(!launch(i,last))break
+  started.push(tech[i][0])
+ }
+ stamp='';persist()
+ if(started.length)toast('研究開始　'+started.join('・'))
+}
+function changeTech(fn){sync();fn();dispatch(last);stamp='';persist()}
+$('go').onclick=()=>changeTech(()=>{if(launch(selected,last)&&selected===s.queue)s.queue=-1})
+let pick=0
+$('kinds').innerHTML=kinds.map(n=>'<button>'+n+'</button>').join('')
+kinds.forEach((_,i)=>$('kinds').children[i].onclick=()=>{pick=i;stamp='';treeView()})
+$('start').onclick=()=>changeTech(()=>launchWork(pick,last))
+$('repeatBase').onclick=()=>changeTech(()=>{
+ const w=s.work[pick]
+ if(!autoWork(pick)||!openWork(pick))return
+ if(!w.auto&&s.work.filter(x=>x.auto).length>=capacity())return
+ w.auto=!w.auto
+})
+function workView(){
+ const i=pick,w=s.work[i],on=openWork(i),sec=w.end?Math.ceil((w.end-last)/1000):workTime(i)
+ $('rare').textContent=rare.map((n,k)=>n+' '+s.rare[k]).join('　')
+ $('slotHint').textContent=['','設備増設で2枠 ・ 初超越で3枠','初超越で3枠','初創世で4枠','全4枠解放 ・ 各種類を1件ずつ同時に研究可能'][capacity()]
+ $('workSlots').textContent='資材研究 '+activeWork()+' / '+capacity()+' 枠'
+ kinds.forEach((n,k)=>{
+ const b=$('kinds').children[k]
+ b.classList.toggle('on',k===i)
+ b.textContent=n+'\n'+(!openWork(k)?'未解放':s.work[k].end?(s.work[k].auto?'自動中':'進行中'):'Lv.'+s.work[k].level)
+ })
+ $('research').textContent=kinds[i]+'研究 Lv.'+w.level
+ $('produce').textContent='資材 +'+payout(i).toLocaleString()+(i?' ・ '+rare[i-1]+' +1':'')
+ $('remaining').textContent=(w.end?'残り ':'所要 ')+clock(sec)
+ $('rp').value=w.end?1-(w.end-last)/(1000*w.span):0
+ $('start').disabled=!!w.end||!on||activeWork()>=capacity()
+ $('start').textContent=w.end?'研究中':!on?'未解放':activeWork()>=capacity()?'満枠':'開始'
+ const limit=!w.auto&&s.work.filter(x=>x.auto).length>=capacity()
+ $('repeatBase').disabled=!on||!autoWork(i)||limit
+ $('repeatBase').textContent='自動 '+(w.auto?'ON':'OFF')
+ $('repeatBase').classList.toggle('on',w.auto)
+ $('workHint').textContent=!on?'専門研究「資材」で'+kinds[i]+'研究を解放できます。':!autoWork(i)?'自動化は「'+(i?'資材':'自動化')+'」の「'+tech[[6,32,34,33][i]][0]+'」で解放。':limit?'他の研究の自動をOFFにすると切り替えられます。':w.auto?'自動OFFにすると今回の完了後に停止します。':'自動ONで空き枠から開始・反復します。'
+}
+
+$('reserve').onclick=()=>changeTech(()=>{if(s.queue>=0)s.queue=-1;else if(lv(7)&&allowed(selected))s.queue=selected})
+$('repeat').onclick=()=>changeTech(()=>{if(s.loop>=0)s.loop=-1;else if(lv(8)&&infinite(selected)&&unlocked(selected))s.loop=selected})
+function treeView(){
+ let key=[Math.floor(last/1000),s.mat,s.end,s.jobs.length,selected,s.study].join('/')
+ if(stamp===key)return;stamp=key
+ $('stock').textContent='研究資材　'+s.mat.toLocaleString()
+ workView()
+ $('jobs').textContent='専門研究　'+s.jobs.length+' / '+slots()+' 枠'
+ const randomFull=s.jobs.length>=slots(),randomReady=!randomFull&&tech.some((_,i)=>eligibleRandom(i))
+ $('randomTech').disabled=!randomReady
+ $('randomInfo').textContent=randomFull?'すべての枠で研究中':randomReady?'全分野から抽選 ・ 通常資材と必要な希少資材を消費'+(s.queue>=0?'（予約は除外）':''):'今すぐ開始できる未予約の研究がありません'
+ $('running').innerHTML=s.jobs.map(j=>'<small>'+tech[j.i][0]+' ・ 残り '+clock(Math.ceil((j.end-last)/1000))+'</small><progress max="1" value="'+(1-(j.end-last)/(j.span*1000))+'"></progress>').join('')
+ tech.forEach(([n],i)=>{
+ let b=$('tech'+i),done=lv(i)&&!infinite(i)
+ b.className=(busy(i)?'working':done?'done':unlocked(i)?'open':'locked')+(selected===i?' chosen':'')
+ b.textContent=n+'\n'+(busy(i)?'進行中':done?'✓':!unlocked(i)?'未解放':infinite(i)?'∞ '+lv(i):price(i)+'個')
+ })
+ let i=selected,can=allowed(i),full=s.jobs.length>=slots()
+ $('nameTech').textContent=tech[i][0]+(infinite(i)?' ∞ Lv.'+lv(i):'')
+ $('effect').textContent=tech[i][1]
+ if(i===9){
+ const ms=n=>100*Math.max(1,Math.ceil(seconds[s.gear]*10/(1+n*.1)))
+ $('effect').textContent+=' 実効間隔 '+ms(lv(i))+' → '+ms(lv(i)+1)+'ms'+(ms(lv(i))===ms(lv(i)+1)?'（今回は価格のみ変化）':'')
+ }
+ if(i===30&&has(1))$('effect').textContent+=' 現在は枠数に変化なし。'
+ if(i===16&&s.era>=7&&!lv(16))$('effect').textContent+=' 資材研究は秒単位の丸めで変化しない場合があります。'
+ $('fee').textContent=!unlocked(i)?'前提：'+(prereq[i]!==null?tech[prereq[i]][0]:'基礎研究 Lv.1'):can?'資材 '+price(i)+'個 ・ '+clock(lengthOf(i))+(price(i)>s.mat?'（あと'+(price(i)-s.mat)+'個）':''):busy(i)?'研究中':'取得済み'
+ if(i===34&&!unlocked(i))$('fee').textContent='前提：応用自動・実証解放'
+ if(can&&bill(i))$('fee').textContent+=' ・ '+bill(i)
+ $('go').disabled=!can||full||price(i)>s.mat||shortage(i)
+ $('go').textContent=full&&can?'満枠':'開始'
+ $('reserve').hidden=!lv(7);$('reserve').disabled=s.queue<0&&!can;$('reserve').textContent=s.queue<0?'次に予約':'予約解除'
+ $('repeat').hidden=!lv(8);$('repeat').disabled=s.loop<0&&(!infinite(i)||!unlocked(i));$('repeat').textContent=s.loop<0?'∞ 自動研究':'自動研究を停止'
+ $('plan').textContent=(s.queue>=0?'予約：'+tech[s.queue][0]+'　':'')+(s.loop>=0?'自動：'+tech[s.loop][0]:'')+(s.queue>=0||s.loop>=0?'（予約優先・資材が貯まり次第開始）':'')
+ const waiting=s.queue>=0?s.queue:s.loop
+ if(waiting>=0&&!busy(waiting)&&shortage(waiting))$('plan').textContent+='　不足あり：'+bill(waiting)
+ $('legacy').textContent='上から左右に分岐。どちらも取得できます。∞は繰り返し研究できます。全研究は超越後も維持。'+(s.legacy?' 旧研究 '+s.legacy+' Lv分の生産倍率も維持。':'')
+}
+
+function render(){
+ $('highest').textContent='第'+tiers();$('mult').hidden=fixed()||s.quest===4
+ $('notice').textContent=s.quest?trials[s.quest-1][0]+' ・ '+(reward()?'目標到達！ 転生で報酬獲得':trials[s.quest-1][2]):ready()?'超越可能 ・ 自動転生休止中（転生タブ）':s.ar?'自動転生 ON ・ ◇'+s.target+'個以上':''
+ if(s.aa&&s.r>=5&&!s.quest)$('notice').textContent='自動超越 ON ・ 超越条件までPtを蓄積中'
+ if(s.trial)$('notice').textContent=modes[s.trial-1][0]+' ・ '+(s.trial===4&&s.t>=12?'転生タブで報酬受取':modes[s.trial-1][1])
+ $('labTab').textContent=ready()?'超越可能':''
+ if($('machines').parentElement.hidden&&$('tree').hidden)lab()
+
+ $('autoTab').textContent=manual()?'挑戦中は停止':enabled()+' 段 ON'
+let v=s.n[0]+rate(0),r=reward()
+$('round').textContent='第 '+(s.r+1)+' 周 ›';$('num').textContent=pts(s.p);$('speed').textContent='+'+fmt(v)+' Pt/秒';$('forecast').textContent='追加購入なしで10秒後　'+fmt(forecast(10))+' Pt/秒';$('tip').textContent='タップ +'+fmt(v-L(20))+'　·　長押しで連続加算'
+$('goal').textContent=r?'転生可能　◇ +'+r:'転生まで';$('total').textContent='累計 '+pts(s.t)+' / '+pts(threshold());$('bar').value=Math.min(1,10**(s.t-threshold()))
+if(!$('tree').hidden){treeView();return}
+if(!$('lab').hidden)return
+if(!$('machines').parentElement.hidden)m.forEach((f,i)=>{$('machines').children[i].hidden=i>=tiers();if(i>=tiers())return;let [k,c]=quote(i)
+ const first=k===1?c:quote(i,false)[1]
+ if(hold?.i===i&&!hold.started&&hold.offer?.bought===s.b[i]){k=hold.offer.k;c=hold.offer.c}
+ offered[i]={i,k,c,bulk,bought:s.b[i]}
+ const short=s.p+1e-11<c
+ const label=(s.auto[i]&&!manual()?'自動 · ':'')+((bulk===true&&s.quest!==4&&!short?'MAX ':'')+k+'台'+(k>1?' 合計':short?' 必要':''))+'\n'+pts(c)+' Pt'+(short&&pts(c)===pts(s.p)?'\n残高不足':'')
+ let incoming=i===tiers()-1?'最上位・購入のみ':'第'+(i+2)+'機から +'+fmt(s.n[i+1]+rate(i+1))+'台/秒'
+if(i+2<tiers()&&s.stars[i+2]===5&&!(s.trial===3&&i+2===6))incoming='合計 +'+fmt(A(s.n[i+1]+rate(i+1),s.n[i+2]+rate(i+2)))+'台/秒（★5込み）'
+let output=i?'第'+i+'機を +'+fmt(s.n[i]+rate(i))+'台/秒':'収入 +'+fmt(s.n[i]+rate(i))+' Pt/秒'
+f('第'+(i+1)+'機　'+fmt(s.n[i])+'台',output+(i&&s.stars[i]===5?' ＋直送':'')+'\n'+incoming+'\n'+(fixed()?'倍率ボーナス休止中':s.quest===4?'購入 '+s.b[i]+' / 1台':'次の倍率まであと'+(10-s.b[i]%10)+'台購入')+(bulk&&!restriction(i)?'\n次の1台 '+pts(first)+' Pt':''),restriction(i)||label,!!restriction(i)||short)})
+else if(!$('bots').parentElement.hidden){
+$('unlock').textContent='◇ '+s.g+'　解放 '+count()+' / '+tiers()
+$('all').disabled=!count();$('all').textContent=enabled()===count()&&count()?'全て OFF':'全て ON'
+$('budget').value=String(s.budget||0)
+for(const o of $('budget').options)o.disabled=Number(o.value)>ceiling()
+$('budgetHelp').textContent='各段で残りPtの'+budgetPct()+'%まで ・ 最大は研究に合わせて上昇'
+const cost=fees[s.gear]
+$('level').textContent='購入間隔 '+Number((gap()/1000).toFixed(3))+'秒　Lv.'+(s.gear+1)
+$('interval').textContent=!count()?'1段解放すると強化可能':cost?'次は全段 '+Number(Math.max(.1,seconds[s.gear+1]/(1+lv(9)*.1)).toFixed(3))+'秒ごと':'全段が最高速度'
+$('upgrade').textContent=cost?'強化 ◇'+cost:'MAX'
+$('upgrade').disabled=!count()||!cost||s.g<cost
+bots.forEach((f,i)=>{
+ $('bots').children[i].hidden=i>=tiers();if(i>=tiers())return;let own=s.owned[i]
+ f('第'+(i+1)+'生産機',own?'永久解放済み':s.g<prices[i]?'あと◇'+(prices[i]-s.g):'解放可能',own?(s.auto[i]?'ON':'OFF'):'解放 ◇'+prices[i],!own&&s.g<prices[i])
+ $('bots').children[i].lastChild.style.background=own&&!s.auto[i]?'#a4b3c9':''})
+
+
+
+}else{
+$('gem').textContent='◇ クリスタル '+s.g
+h.forEach((f,i)=>f(names[i]+' Lv.'+s.l[i],['Pt生産 ×2 / Lv','今と各周の開始時に第1機 +5 / Lv','購入価格 ×0.8 / Lv'][i],'◇ '+(s.l[i]+1),s.g<=s.l[i]))
+$('next').textContent='累計 '+fmt(threshold()+2*raw())+' でクリスタル '+(raw()+extra()+1)+' 個。次の周の転生条件は '+fmt(normal()+L(1.5))+' Pt。'+(count()<tiers()?' 自動購入もクリスタルで永久解放できます。':'')
+$('reset').disabled=!r;$('reset').textContent=r?'転生してクリスタルを '+r+' 個獲得':'転生条件 未達成'}}
+const tabs=document.querySelectorAll('nav button'),pages=document.querySelectorAll('section'),scrollBox=$('scroll'),positions=[0,0,0,0,0]
+let page=0
+function navigate(i){
+ endHold(true)
+ positions[page]=scrollBox.scrollTop
+ if(i===page)positions[i]=0
+ page=i
+ document.querySelector('main').classList.toggle('researchPage',i===3)
+ document.querySelector('main').classList.toggle('compact',i!==0)
+ tabs.forEach((t,j)=>{t.classList.toggle('active',i===j);t.setAttribute('aria-current',i===j?'page':'false');pages[j].hidden=i!==j})
+ render();scrollBox.scrollTop=positions[i]
+}
+tabs.forEach((b,i)=>b.onclick=()=>navigate(i))
+$('round').onclick=()=>navigate(2)
+const lotModes=[false,10,100,'next',true]
+function selectLot(idx,store){
+ endHold(true);pending=null;offered.length=0
+ bulk=lotModes[idx]
+ lotModes.forEach((_,i)=>$('lots').children[i].setAttribute('aria-pressed',String(i===idx)))
+ $('holdHint').textContent=bulk==='next'?'購入台数を次の10の倍数に ・ 長押しで連続購入':'購入ボタンを長押しで連続購入'
+ if(store){s.lot=idx;render();save()}
+}
+lotModes.forEach((_,i)=>$('lots').children[i].onclick=()=>selectLot(i,true))
+selectLot(Number.isInteger(s.lot)&&s.lot>=0&&s.lot<5?s.lot:0,false)
+$('reset').onclick=()=>ask('第'+(s.r+2)+'周へ進む？','Ptと生産機をリセットして◇'+reward()+'個以上を獲得します。'+(s.quest?trials[s.quest-1][0]+'達成で「'+trials[s.quest-1][3]+'」を永久獲得。':ready()?'超越には再びPtを貯める必要があります。':''),'転生する',rebirth)
+let timer
+function tap(){sync();earn(s.n[0]+rate(0)-L(20));render()}
+$('tap').onpointerdown=e=>{if(!e.isPrimary)return;e.currentTarget.setPointerCapture(e.pointerId);tap();clearInterval(timer);timer=setInterval(tap,334)}
+// Suppress the second one-finger tap's zoom on WebKit without cancelling drags or pinches.
+let finger=null,previousTap=null
+function cancelTouch(){finger=previousTap=null;clearInterval(timer)}
+document.addEventListener('touchstart',e=>{
+ if(e.touches.length!==1){cancelTouch();return}
+ const t=e.touches[0]
+ if(e.target.closest('input,label,textarea,select,a,[contenteditable],dialog,#selectFile')){finger=previousTap=null;return}
+ finger={x:t.clientX,y:t.clientY,at:e.timeStamp,button:e.target.closest('button,summary')}
+},{capture:true,passive:true})
+document.addEventListener('touchmove',e=>{
+ const t=e.touches[0]
+ if(finger&&(!t||Math.hypot(t.clientX-finger.x,t.clientY-finger.y)>10))finger=previousTap=null
+},{capture:true,passive:true})
+document.addEventListener('touchcancel',cancelTouch,{passive:true,capture:true})
+document.addEventListener('touchend',e=>{
+ const start=finger,old=previousTap,t=e.changedTouches[0]
+ finger=null
+ if(!start||!t||e.touches.length||e.timeStamp-start.at>350||Math.hypot(t.clientX-start.x,t.clientY-start.y)>10){previousTap=null;return}
+ previousTap={at:e.timeStamp,x:t.clientX,y:t.clientY}
+ if(!old||e.timeStamp-old.at>400||Math.hypot(t.clientX-old.x,t.clientY-old.y)>48||!e.cancelable||e.defaultPrevented)return
+ const b=start.button
+ if(b&&document.elementFromPoint(t.clientX,t.clientY)?.closest('button,summary')!==b)return
+ e.preventDefault()
+ // The point panel already pays on pointerdown. Other controls still need one click.
+ if(b&&b!==$('tap')&&!b.disabled&&e.defaultPrevented)b.click()
+},{capture:true,passive:false})
+$('tap').onpointercancel=$('tap').onpointerup=()=>clearInterval(timer)
+$('tap').onlostpointercapture=()=>clearInterval(timer)
+$('tap').onclick=e=>{if(!e.detail)tap()}
+for(let i=0;i<20;i++)$('waves').innerHTML+='<path stroke="'+(i<10?'#48e3d5':'#aa91ff')+'" opacity=".32" d="M200 98 C '+(-45+i*4)+' '+(-105+i*9)+' 0 '+(270-i*8)+' 200 98 S 400 '+(i*9-75)+' 200 98"/>'
+const subTabs=[...$('menuTabs').children]
+subTabs.forEach((b,i)=>b.onclick=()=>{
+ activeMenu=i
+ ;['challengePanel','achPanel','statsPanel','savePanel'].forEach((id,k)=>{$(id).hidden=i!==k;subTabs[k].classList.toggle('on',i===k)})
+ if(i===2)showStats()
+ if(i===3)refreshCopies()
+ scrollBox.scrollTop=0;render()
+})
+$('recent').onclick=showReport
+$('notifyResearch').onclick=()=>{s.alerts=!s.alerts;save();refreshCopies()}
+$('manualSave').onclick=()=>{
+ try{sync();save();localStorage.setItem(key+'-manual',JSON.stringify(s));refreshCopies();$('msg').textContent='手動バックアップを更新しました。'}catch{$('msg').textContent='保存できませんでした。ファイル保存をお試しください。'}
+}
+$('download').onclick=()=>{
+ sync();save();const a=document.createElement('a')
+ a.download='infinity-'+last+'.json'
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({game:'Infinity-10',state:s})],{type:'application/json'}))
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+$('loadFile').onclick=()=>$('selectFile').click()
+$('selectFile').onchange=async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return
+ try{
+ if(f.size>200000)throw Error()
+ const {game,state:v}=JSON.parse(await f.text())
+ if(game!=='Infinity-10'||!valid(v)||!v.stats||v.time>Date.now()+60000)throw Error()
+ for(const [k,x] of Object.entries(s)){
+ if(['recent','p','t','stats'].includes(k))continue
+ if(typeof x==='number'&&!Number.isFinite(v[k])||typeof x==='boolean'&&typeof v[k]!=='boolean')throw Error()
+ }
+ if(![...v.b,...v.l,...v.plant,...v.lv,...v.rare,...v.stars].every(x=>Number.isSafeInteger(x)&&x>=0)||![v.p,v.t].every(x=>x===null||Number.isFinite(x))||![v.loop,v.queue].every(x=>Number.isInteger(x)&&x>=-1&&x<35)||![v.gear,v.trial].every(x=>Number.isInteger(x)&&x>=0&&x<=4)||!['start','play','off','research','mat','bought','gems','asc'].every(k=>Number.isFinite(v.stats[k])))throw Error()
+ v.recent=null;confirmCopy(v)
+ }catch{$('msg').textContent='読み込めません。このゲームの保存ファイルを選んでください。'}
+}
+
+let elapsed=(Date.now()-last)/1000;sync(true);firstLoad=false;render();save();if(recovered)toast("バックアップから自動復旧しました")
+if(elapsed>60)$('status').textContent='不在中 '+Math.floor(elapsed/60)+' 分を反映'
+setInterval(()=>{if(!document.hidden&&!restoring){sync();if(last>=due){automate();schedule()}autoReset();render()}},100)
+setInterval(()=>{if(!document.hidden)save()},5000)
+document.onvisibilitychange=()=>{endHold(true);clearInterval(timer);sync(!document.hidden);schedule();save();render()}
+window.onpagehide=()=>{endHold(true);if(!document.hidden)sync();save()}
+</script><style>
+@media(max-width:390px){header{letter-spacing:0;font-size:12px}header strong{font-size:22px}}
+#wood[open]{border-radius:0;max-height:100%;height:100dvh}
+#grove{color:#91ffe3;background:#143035;border:1px solid #295153;padding:4px 9px;font-size:12px;min-height:28px}
+#wood{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;padding:0;margin:0;border:none;background:#030917;color:#dafbf6;overflow:hidden;box-sizing:border-box}
+#wood canvas{width:100%;height:100%;touch-action:none;display:block}
+#wood .hud{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:16px;transition:opacity .3s}
+#wood .top{top:env(safe-area-inset-top)}
+#wood .foot{bottom:env(safe-area-inset-bottom);flex-direction:column;gap:10px;background:linear-gradient(transparent,#020819aa)}
+#wood button{background:#0a2137bb;border:1px solid #abdce93d;color:#c3f9ed;padding:8px 14px;border-radius:22px;font-size:13px;min-height:40px}
+#wood .quiet{opacity:0;pointer-events:none}
+#wood #treeName{font:24px Georgia,serif;letter-spacing:3px;max-width:92%;overflow-wrap:anywhere;border:none;background:none}
+#wood small{color:#95b9cd;font-size:11px;letter-spacing:1px}
+#wood #epoch{font:12px Georgia;color:#ffe3a9;letter-spacing:3px}
+</style>
+<dialog id="wood" aria-label="世界樹の庭"><canvas id="sky"></canvas>
+<div class="hud top"><button id="leave">‹ 戻る</button><span id="epoch"></span><button id="fit">全景</button></div>
+<div class="hud foot"><button id="treeName" aria-label="世界樹の名前を変更"></button><small id="growth"></small><small>ピンチで拡大・ドラッグで移動・タップで鑑賞</small></div></dialog>
+<script>
+(()=>{
+const d=$('wood'),c=$('sky'),g=c.getContext('2d'),art=document.createElement('canvas'),a=art.getContext('2d')
+let W,H,x=0,y=0,z=1,timer,last='',tips=[],dust=[],moving=false,pts=new Map()
+function light(ctx,x,y,r,col){
+ const k=ctx.createRadialGradient(x,y,0,x,y,r);k.addColorStop(0,col);k.addColorStop(1,col.slice(0,7)+'00');ctx.fillStyle=k;ctx.fillRect(x-r,y-r,r*2,r*2)
+}
+function dot(ctx,x,y,r,col){ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()}
+function build(){
+ const [roots,study,shine]=s.garden||[0,0,0],era=s.era,flowers=wins()+s.medals.toString(2).split('1').length-1
+ let seed=193,R=()=>((seed=seed*16807%2147483647)/2147483647)
+ art.width=1800;art.height=2100;a.setTransform(2,0,0,2,900,1050);tips=[]
+ dust=Array.from({length:200},()=>[R(),R(),R(),R()*7])
+ const scale=Math.min(1,.34+.22*Math.log2(era+1)),depth=Math.min(6,Math.floor(Math.log2(era+1))+2)
+ a.scale(scale,scale)
+ light(a,0,-130,400,'#16ebd345')
+ for(let r of [288,294,364]){
+ a.strokeStyle='#91ede533';a.lineWidth=1;a.beginPath();a.arc(0,-50,r,0,7);a.stroke()
+ for(let j=0;j<12;j++)dot(a,r*Math.cos(j*Math.PI/6),-50+r*Math.sin(j*Math.PI/6),2,'#ffe4a7')}
+ function branch(px,py,angle,len,w,n,root){
+ let bend=(R()-.5)*.62,X=px+len*Math.sin(angle),Y=py+(root?1:-1)*len*Math.cos(angle)
+ let q=px+len*.46*Math.sin(angle+bend),h=py+(root?1:-1)*len*.46*Math.cos(angle+bend)
+ a.lineCap='round'
+ for(let [size,color,offset] of [[1,'#073040',0],[.68,'#106067',-.1],[.27,'#2eaf99',-.19],[.07,'#aaffdf',-.23],[.06,'#63d8d3',.23]]){
+ a.beginPath();a.moveTo(px+w*offset,py);a.quadraticCurveTo(q+w*offset,h,X+w*.63*offset,Y);a.lineWidth=Math.max(.45,w*size);a.strokeStyle=color;a.stroke()}
+ if(n){
+ for(let sign of [-1,1])branch(X,Y,angle*.79+sign*(.28+R()*.68),len*(.64+R()*.21),w*.64,n-1,root)
+ }else if(!root){
+ tips.push([X,Y])
+ light(a,X,Y,46,'#38f9bc40')
+ for(let j=0;j<18+Math.min(42,study);j++){
+ let dx=(R()-.5)*66,dy=(R()-.5)*38
+ a.beginPath();a.ellipse(X+dx,Y+dy,2+R()*7,1+R()*2,dx*.024-R(),0,7)
+ a.fillStyle=['#0a646c','#24b7a3','#55edbf','#b9ffe2','#1d948d'][Math.floor(R()*5)];a.fill()}
+ }else dot(a,X,Y,1.5,'#ffd691')
+ }
+ if(era){
+ for(let i=-3;i<=3;i++)branch(0,95,i*.42,92,21,Math.min(5,2+Math.floor(Math.log2(1+roots)/2)),true)
+ branch(0,106,.03,157,25+scale*31,depth-1,false)
+ if(era>1)for(let sign of [-1,1])branch(0,24,sign*1.09,130,26,depth-1,false)
+ for(let j=0;j<Math.min(tally(),tips.length);j++){let [u,v]=tips[(j*37)%tips.length];light(a,u,v+15,15,'#ffae45bd');dot(a,u,v+15,3,'#ffeaac')}
+ for(let j=0;j<flowers;j++){let [u,v]=tips[(j*13)%tips.length];for(let k=0;k<5;k++)dot(a,u+5*Math.cos(k*1.257),v+5*Math.sin(k*1.257),4,'#ff9aba');dot(a,u,v,3,'#fff7df')}
+ tips=tips.map(([u,v])=>[u*scale,v*scale])
+ }
+ light(a,0,era?86:0,120+Math.min(90,shine),'#52ffcea0')
+ a.beginPath();a.ellipse(0,era?86:0,era?8:42,era?17:75,.35,0,7);a.fillStyle='#bbfff2';a.fill();a.strokeStyle='#ffdc95';a.lineWidth=4;a.stroke()
+ $('epoch').textContent='創世  '+era
+ $('growth').textContent=era?'花 '+flowers+'　・　実績 '+tally()+'　・　研究最高 '+study+' 種':'初めての創世で、種子が芽吹きます'
+ $('treeName').textContent=(s.treeName||'ユグドラシル')+'  ✎'
+}
+function frame(){
+ if(!d.open||document.hidden)return
+ const stamp=[s.era,s.garden,tally(),s.medals,s.cleared,s.treeName].join(':')
+ if(last!==stamp){build();last=stamp}
+ let t=performance.now()/1000,unit=Math.min(W/930,H/1480)*z
+ g.fillStyle='#030817';g.fillRect(0,0,W,H)
+ light(g,W*.24,H*.46,W*.74,'#0c425884');light(g,W*.85,H*.62,W*.7,'#48347566')
+ for(let [u,v,r,b] of dust)dot(g,u*W,((v+t*.001*r)%1)*H,r*1.3,'rgba(187,236,255,'+(.53+.35*Math.sin(b+t))+')')
+ g.save();g.translate(W/2+x,H*.47+y);g.scale(unit,unit)
+ if(s.era>1){for(let [u,v,r] of [[-303,-207,31],[292,80,16]]){light(g,u,v,r*2,"#68fffca0");dot(g,u,v,r,"#75dada");dot(g,u+4,v+4,r-2,"#112d4b");g.beginPath();g.ellipse(u,v,r*1.7,r*.26,-.34,0,7);g.strokeStyle="#c7f9fead";g.stroke()}}
+ g.drawImage(art,-450,-525,900,1050)
+ for(let i=0;i<tips.length;i+=2){let [u,v]=tips[i];g.beginPath();g.ellipse(u+4*Math.sin(t+i),v,6,2,Math.sin(t+i),0,7);g.fillStyle='#adffe2';g.fill()}
+ for(let [u,v,r,b] of dust.slice(0,58)){let X=(u-.5)*700+15*Math.sin(t+b),Y=380-((v+t*.021)%1)*760;light(g,X,Y,10,'#5cecc47a');dot(g,X,Y,2*r,'#f8e6ac')}
+ g.restore()
+}
+function fit(){x=y=0;z=1;frame()}
+function size(){if(!d.open)return;W=c.clientWidth;H=c.clientHeight;let p=Math.min(2,devicePixelRatio);c.width=W*p;c.height=H*p;g.setTransform(p,0,0,p,0,0);fit()}
+function view(){d.querySelectorAll('.hud').forEach(el=>el.classList.toggle('quiet'))}
+$('grove').onclick=()=>{d.showModal();size();timer=setInterval(frame,50)}
+$('leave').onclick=()=>d.close()
+d.onclose=()=>{clearInterval(timer);pts.clear();art.width=c.width=1;last=''}
+$('fit').onclick=fit
+$('treeName').onclick=()=>{let v=prompt('世界樹の名前（12文字まで）',s.treeName||'ユグドラシル');if(v!==null){s.treeName=Array.from(v.trim()).slice(0,12).join('');save();frame()}}
+window.addEventListener('resize',size)
+function mid(){let [[i,j],[k,l]=[i,j]]=[...pts.values()];return [(i+k)/2,(j+l)/2,Math.hypot(i-k,j-l)]}
+function change(u,v,f,dx,dy){let nz=Math.min(6,Math.max(1,z*f)),q=nz/z;z=nz;x=Math.max(-W*z*.48,Math.min(W*z*.48,x*q+(u-W/2)*(1-q)+dx));y=Math.max(-H*z*.43,Math.min(H*z*.43,y*q+(v-H*.47)*(1-q)+dy));frame()}
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);moving=pts.size>1}
+c.onpointermove=e=>{if(!pts.has(e.pointerId))return;let [u,v,r]=mid();if(!moving&&Math.hypot(e.clientX-u,e.clientY-v)<5)return;moving=true;pts.set(e.pointerId,[e.clientX,e.clientY]);let [i,j,h]=mid();change(u,v,r?h/r:1,i-u,j-v)}
+c.onpointerup=e=>{if(!moving&&pts.has(e.pointerId))view();pts.delete(e.pointerId)}
+c.onpointercancel=e=>{moving=true;pts.delete(e.pointerId)}
+c.onwheel=e=>{e.preventDefault();change(e.clientX,e.clientY,Math.exp(-e.deltaY*.002),0,0)}
+})()
+</script>
+<script>
+if('serviceWorker' in navigator){
+ const state=document.getElementById('offlineState')
+ navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
+ navigator.serviceWorker.ready.then(()=>state.textContent='オフライン起動に対応済み')
+ const check=()=>{if(reg.waiting&&navigator.serviceWorker.controller){
+ const btn=document.createElement('button');btn.textContent='保存して最新版へ更新'
+ btn.onclick=()=>{sync();save();navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload(),{once:true});reg.waiting?.postMessage('activate')}
+ state.replaceChildren(btn)
+ }}
+ navigator.serviceWorker.ready.then(check);reg.addEventListener('updatefound',()=>reg.installing?.addEventListener('statechange',check))
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){check();reg.update().catch(()=>{})}})
+ }).catch(()=>state.textContent='オフライン準備未完了')
+}
+</script></html>
