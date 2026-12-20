@@ -79,11 +79,17 @@ main.researchPage header span{font-size:0}main.researchPage header span:after{co
 <div id="offlineState" role="status"></div><h3>バックアップ</h3>
 <p>このブラウザに5秒ごとに保存。約5分ごとに自動バックアップを2世代残します。</p>
 <div class=row><button class=on id=manualSave>今の状態を残す</button><button id=download>ファイル保存</button></div>
-<div id=copies></div><button id=loadFile>ファイルから復元</button><input type=file hidden id=selectFile accept=".json,application/json">
-<p id=msg role=status></p><small>端末のサイトデータを消すとバックアップも消えます。別の場所に残すにはファイル保存を使ってください。</small>
+<p id=transferStatus role=status style="color:#85ecda"></p>
+ <button id=shareSave hidden>共有からファイルに保存</button>
+ <p>ダウンロードが始まらない場合は、保存コードをコピーしてメモなどに残せます。</p>
+ <div class=row><button id=copySave class=on>保存コードをコピー</button><button id=pasteSave>コードから復元</button></div>
+ <div id=transferBox hidden><textarea id=transferCode aria-label="保存コード" autocomplete=off autocapitalize=off spellcheck=false style="display:block;width:100%;height:110px;font:16px monospace;color:#d9f3ff;background:#0b1120;border:1px solid #517083;border-radius:8px;padding:8px;margin:10px 0"></textarea>
+ <button id=chooseCode>全選択</button><button id=checkCode>復元内容を確認</button> <button id=cancelCode>閉じる</button><p id=transferError role=alert></p></div>
+ <div id=copies></div><button id=loadFile>ファイルから復元</button><input type=file hidden id=selectFile accept=".json,application/json">
+<p id=msg role=status></p><small>端末のサイトデータを消すとバックアップも消えます。ファイルまたは保存コードを端末外にも残してください。</small>
 <h3>ゲーム内通知</h3><button id=notifyResearch></button>
 </div>
-</section><footer><span id=warn></span><span id=status></span>　v0.12.0</footer></div><nav aria-label="画面切替"><button class=active aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V10L9 6V10L15 6V10H21V20ZM7 15H8M12 15H13M17 15H18M17 10V3H20V10"/></svg>生産</button><button ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7H18L15 4M18 7L15 10M18 17H6L9 14M6 17L9 20"/></svg>自動化</button><button ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10A8 8 0 1 0 19 16M20 4V10H14M12 9V15M9 12H15"/></svg>転生</button><button ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H15M10 3V10L4 19Q3 21 6 21H18Q21 21 20 19L14 10V3M8 14H16"/></svg>研究</button><button ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6H20M4 12H20M4 18H20"/></svg>メニュー</button></nav>
+</section><footer><span id=warn></span><span id=status></span>　v0.12.1</footer></div><nav aria-label="画面切替"><button class=active aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V10L9 6V10L15 6V10H21V20ZM7 15H8M12 15H13M17 15H18M17 10V3H20V10"/></svg>生産</button><button ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7H18L15 4M18 7L15 10M18 17H6L9 14M6 17L9 20"/></svg>自動化</button><button ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10A8 8 0 1 0 19 16M20 4V10H14M12 9V15M9 12H15"/></svg>転生</button><button ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H15M10 3V10L4 19Q3 21 6 21H18Q21 21 20 19L14 10V3M8 14H16"/></svg>研究</button><button ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6H20M4 12H20M4 18H20"/></svg>メニュー</button></nav>
 <div id=toast hidden role=status></div><dialog id=away><small id=awayTime></small><h2 id=awayPt></h2><div id=awayList></div><small>獲得分は反映済みです。</small><button class=on onclick="this.closest('dialog').close()">続ける</button></dialog><dialog id=modal><h3 id=title></h3><p id=desc></p><div class=row><button onclick="this.closest('dialog').close()">閉じる</button><button class=on id=yes>転生する</button></div></dialog></main>
 <script>
 const $=id=>document.getElementById(id),key='inf-v1',L=Math.log10,Z=-Infinity,A=(a,b)=>a===Z?b:b===Z?a:Math.max(a,b)+L(1+10**-Math.abs(a-b))
@@ -872,26 +878,59 @@ $('notifyResearch').onclick=()=>{s.alerts=!s.alerts;save();refreshCopies()}
 $('manualSave').onclick=()=>{
  try{sync();save();localStorage.setItem(key+'-manual',JSON.stringify(s));refreshCopies();$('msg').textContent='手動バックアップを更新しました。'}catch{$('msg').textContent='保存できませんでした。ファイル保存をお試しください。'}
 }
+const transfer=$('transferStatus'),codeBox=$('transferCode')
+function exportCode(){sync();save();return JSON.stringify({game:'Infinity-10',state:{...s,time:last}})}
+function transferView(read,text=''){
+ $('transferBox').hidden=false;codeBox.readOnly=read;codeBox.value=text
+ codeBox.placeholder='ここに保存コードを貼り付け'
+ $('transferError').textContent='';$('checkCode').hidden=read;$('chooseCode').hidden=!read
+}
+function selectCode(){codeBox.focus();codeBox.select();codeBox.setSelectionRange(0,codeBox.value.length)}
+$('chooseCode').onclick=selectCode
+$('copySave').onclick=async()=>{
+ const text=exportCode();transferView(true,text)
+ transfer.textContent='コピーできない場合は「全選択」からコピーしてください。'
+ try{await navigator.clipboard.writeText(text);if(codeBox.value===text)transfer.textContent='コピーしました。メモなどに貼り付けて保存してください。'}
+ catch{if(codeBox.value===text)selectCode()}
+}
+$('pasteSave').onclick=()=>{transferView(false);transfer.textContent='貼り付け後、復元内容を確認してください。';codeBox.focus()}
+$('checkCode').onclick=()=>{try{readTransfer(codeBox.value.trim());$('transferError').textContent=''}catch{$('transferError').textContent='復元できません。保存コード全体を貼り付けてください。'}}
+$('cancelCode').onclick=()=>{$('transferBox').hidden=true;codeBox.value='';transfer.textContent=''}
 $('download').onclick=()=>{
- sync();save();const a=document.createElement('a')
+ const text=exportCode(),a=document.createElement('a')
  a.download='infinity-'+last+'.json'
- a.href=URL.createObjectURL(new Blob([JSON.stringify({game:'Infinity-10',state:s})],{type:'application/json'}))
- a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ transfer.textContent='ダウンロードを要求しました。ファイル名は '+a.download+' です。見つからない場合は保存コードをお使いください。'
+ try{a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}))
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+ catch{transfer.textContent='ダウンロードできません。保存コードをお使いください。'}
+}
+if(navigator.share&&navigator.canShare&&typeof File==='function'){
+ try{$('shareSave').hidden=!navigator.canShare({files:[new File(['{}'],'save.json',{type:'application/json'})]})}catch{}
+}
+$('shareSave').onclick=async()=>{
+ try{const text=exportCode(),file=new File([text],'infinity-'+last+'.json',{type:'application/json'})
+ await navigator.share({files:[file]});transfer.textContent='共有画面を閉じました。保存先でファイルをご確認ください。'}
+ catch{transfer.textContent='共有が中断されました。保存コードも利用できます。'}
 }
 $('loadFile').onclick=()=>$('selectFile').click()
 $('selectFile').onchange=async e=>{
  const f=e.target.files[0];e.target.value='';if(!f)return
  try{
  if(f.size>200000)throw Error()
- const {game,state:v}=JSON.parse(await f.text())
+ readTransfer(await f.text())
+ }catch{transfer.textContent='読み込めません。このゲームの保存ファイルを選んでください。'}
+}
+function readTransfer(text){
+ if(text.length>200000)throw Error()
+ const {game,state:v}=JSON.parse(text)
  if(game!=='Infinity-10'||!valid(v)||!v.stats||v.time>Date.now()+60000)throw Error()
  for(const [k,x] of Object.entries(s)){
- if(['recent','p','t','stats'].includes(k))continue
+ if(['recent','p','t','stats','lot','budget'].includes(k))continue
  if(typeof x==='number'&&!Number.isFinite(v[k])||typeof x==='boolean'&&typeof v[k]!=='boolean')throw Error()
  }
  if(![...v.b,...v.l,...v.plant,...v.lv,...v.rare,...v.stars].every(x=>Number.isSafeInteger(x)&&x>=0)||![v.p,v.t].every(x=>x===null||Number.isFinite(x))||![v.loop,v.queue].every(x=>Number.isInteger(x)&&x>=-1&&x<35)||![v.gear,v.trial].every(x=>Number.isInteger(x)&&x>=0&&x<=4)||!['start','play','off','research','mat','bought','gems','asc'].every(k=>Number.isFinite(v.stats[k])))throw Error()
+ if(v.garden!=null&&(!Array.isArray(v.garden)||v.garden.length!==3||!v.garden.every(x=>Number.isSafeInteger(x)&&x>=0)))throw Error()
  v.recent=null;confirmCopy(v)
- }catch{$('msg').textContent='読み込めません。このゲームの保存ファイルを選んでください。'}
 }
 
 let elapsed=(Date.now()-last)/1000;sync(true);firstLoad=false;render();save();if(recovered)toast("バックアップから自動復旧しました")
