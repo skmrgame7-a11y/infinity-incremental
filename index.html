@@ -76,7 +76,7 @@ main.researchPage header span{font-size:0}main.researchPage header span:after{co
 <h3 id=since></h3><div id=stats></div><small>最速転生は計測開始後に始めた通常周回が対象。不在時間を含みます。</small>
 </div>
 <div id=savePanel hidden>
-<div id="offlineState" role="status"></div><h3>バックアップ</h3>
+<small>共通基盤 v0.1.0</small><div id="offlineState" role="status"></div><h3>バックアップ</h3>
 <p>このブラウザに5秒ごとに保存。約5分ごとに自動バックアップを2世代残します。</p>
 <div class=row><button class=on id=manualSave>今の状態を残す</button><button id=download>ファイル保存</button></div>
 <p id=transferStatus role=status style="color:#85ecda"></p>
@@ -89,8 +89,222 @@ main.researchPage header span{font-size:0}main.researchPage header span:after{co
 <p id=msg role=status></p><small>端末のサイトデータを消すとバックアップも消えます。ファイルまたは保存コードを端末外にも残してください。</small>
 <h3>ゲーム内通知</h3><button id=notifyResearch></button>
 </div>
-</section><footer><span id=warn></span><span id=status></span>　v0.12.1</footer></div><nav aria-label="画面切替"><button class=active aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V10L9 6V10L15 6V10H21V20ZM7 15H8M12 15H13M17 15H18M17 10V3H20V10"/></svg>生産</button><button ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7H18L15 4M18 7L15 10M18 17H6L9 14M6 17L9 20"/></svg>自動化</button><button ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10A8 8 0 1 0 19 16M20 4V10H14M12 9V15M9 12H15"/></svg>転生</button><button ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H15M10 3V10L4 19Q3 21 6 21H18Q21 21 20 19L14 10V3M8 14H16"/></svg>研究</button><button ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6H20M4 12H20M4 18H20"/></svg>メニュー</button></nav>
+</section><footer><span id=warn></span><span id=status></span>　v0.13.0</footer></div><nav aria-label="画面切替"><button class=active aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V10L9 6V10L15 6V10H21V20ZM7 15H8M12 15H13M17 15H18M17 10V3H20V10"/></svg>生産</button><button ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7H18L15 4M18 7L15 10M18 17H6L9 14M6 17L9 20"/></svg>自動化</button><button ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10A8 8 0 1 0 19 16M20 4V10H14M12 9V15M9 12H15"/></svg>転生</button><button ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H15M10 3V10L4 19Q3 21 6 21H18Q21 21 20 19L14 10V3M8 14H16"/></svg>研究</button><button ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6H20M4 12H20M4 18H20"/></svg>メニュー</button></nav>
 <div id=toast hidden role=status></div><dialog id=away><small id=awayTime></small><h2 id=awayPt></h2><div id=awayList></div><small>獲得分は反映済みです。</small><button class=on onclick="this.closest('dialog').close()">続ける</button></dialog><dialog id=modal><h3 id=title></h3><p id=desc></p><div class=row><button onclick="this.closest('dialog').close()">閉じる</button><button class=on id=yes>転生する</button></div></dialog></main>
+<aside hidden id="saveNotice" style="position:fixed;top:env(safe-area-inset-top,0);left:3%;width:94%;background:#482423;color:white;z-index:2000;padding:10px;border:1px solid salmon;border-radius:12px;font-size:13px"><div id="saveReason"></div><button id="saveRescue">現在の状態を書出し</button><button id="saveReload">保存せず再読込</button><button onclick="this.parentNode.hidden=true">閉じる</button></aside>
+<script>
+const DIG=(()=>{
+// DiveII Game Core 0.1.0 — explicit, game-local storage; no automatic destructive recovery.
+const FORMAT = "diveiigame.save";
+const ID = /^[a-z0-9][a-z0-9-]{0,62}$/;
+const VERSION = /^\d+\.\d+\.\d+$/;
+const fail = (code, extra = {}) => ({ ok: false, code, ...extra });
+const good = (extra = {}) => ({ ok: true, ...extra });
+
+function createSaveStore({gameId, appVersion, schemaVersion=1, validate,
+    storage=globalThis.localStorage, legacy=null, now=()=>Date.now(),
+    maxChars=1000000, backupIntervalMs=300000}) {
+  if (!ID.test(gameId) || !VERSION.test(appVersion) || !Number.isSafeInteger(schemaVersion) ||
+      schemaVersion<1 || typeof validate!=="function" || !storage ||
+      !Number.isSafeInteger(maxChars) || maxChars<1 ||
+      !Number.isFinite(backupIntervalMs) || backupIntervalMs<0) throw new TypeError("Invalid save configuration");
+  const prefix = "diveiigame:"+gameId+":";
+  const keys = Object.fromEntries(["main","auto","previous","manual","before","legacy-original"].map(k=>[k,prefix+k]));
+  if (legacy && (typeof legacy.key!=="string" || !legacy.key || legacy.key.startsWith("diveiigame:") ||
+      typeof legacy.convert!=="function")) throw new TypeError("Invalid legacy mapping");
+  let loaded=false, baseline=null;
+  const get=k=>storage.getItem(k);
+  const put=(k,v)=>{storage.setItem(k,v); if (get(k)!==v) throw new Error("Readback mismatch");};
+  function decode(raw) {
+    if(raw===null) return fail("EMPTY");
+    if(typeof raw!=="string" || raw.length>maxChars) return fail("TOO_LARGE");
+    try {
+      const v=JSON.parse(raw);
+      if(!v || v.format!==FORMAT) return fail("BAD_FORMAT");
+      if(v.gameId!==gameId) return fail("WRONG_GAME");
+      if(!Number.isSafeInteger(v.schemaVersion) || v.schemaVersion<1) return fail("BAD_SCHEMA");
+      if(v.schemaVersion!==schemaVersion) return fail(v.schemaVersion>schemaVersion?"FUTURE_SCHEMA":"OLD_SCHEMA");
+      if(typeof v.appVersion!=="string" || !VERSION.test(v.appVersion) ||
+         !Number.isSafeInteger(v.revision) || v.revision<1 ||
+         typeof v.savedAt!=="string" || !Number.isFinite(Date.parse(v.savedAt)) ||
+         !Object.hasOwn(v,"payload") || validate(v.payload)!==true) return fail("INVALID_DATA");
+      return good({record:v});
+    } catch { return fail("INVALID_DATA"); }
+  }
+  function encode(payload,revision) {
+    try{
+      // Reject non-JSON values rather than silently converting numbers to null or dropping fields.
+      const raw=JSON.stringify({format:FORMAT,gameId,schemaVersion,appVersion,
+        revision,savedAt:new Date(now()).toISOString(),payload},(k,v)=>{
+          if(v===undefined || typeof v==="function" || typeof v==="symbol" ||
+             (typeof v==="number"&&!Number.isFinite(v))) throw new Error("Invalid JSON value");
+          return v;
+        });
+      return decode(raw).ok?good({raw,record:JSON.parse(raw)}):fail("INVALID_DATA");
+    } catch {return fail("INVALID_DATA");}
+  }
+  function legacyChanged(){
+    if(!legacy) return false;
+    const kept=get(keys["legacy-original"]);
+    return kept!==null && get(legacy.key)!==kept;
+  }
+  function listBackups(){
+    try {
+      return good({backups:["auto","previous","manual","before"].map(slot=>{
+        const result=decode(get(keys[slot]));return {slot,...result};
+      })});
+    } catch {return fail("STORAGE_UNAVAILABLE");}
+  }
+  function load(){
+    loaded=false;
+    try{
+      const raw=get(keys.main), result=decode(raw);
+      baseline=raw; loaded=true;
+      if(legacyChanged()) return fail("LEGACY_CHANGED",{current:result,backups:listBackups()});
+      if(raw===null){
+        if(get(keys["legacy-original"])!==null) return fail("RECOVERY_REQUIRED",{backups:listBackups()});
+        if(legacy && get(legacy.key)!==null) return fail("LEGACY_AVAILABLE",{backups:listBackups()});
+        const backups=listBackups();
+        if(!backups.ok) return backups;
+        if(backups.backups.some(x=>x.code!=="EMPTY")) return fail("RECOVERY_REQUIRED",{backups});
+      }
+      return result.ok?result:{...result,backups:listBackups()};
+    }catch {loaded=false;return fail("STORAGE_UNAVAILABLE");}
+  }
+  function freshAllowed(){
+    if(legacy && get(legacy.key)!==null) return false;
+    return ["auto","previous","manual","before","legacy-original"].every(slot=>get(keys[slot])===null);
+  }
+  function guard(){
+    if(!loaded) return fail("LOAD_REQUIRED");
+    if(get(keys.main)!==baseline) return fail("CONFLICT");
+    if(legacyChanged()) return fail("LEGACY_CHANGED");
+    return good();
+  }
+  function rotate(raw,critical) {
+    if(raw===null || !decode(raw).ok) return good();
+    try{
+      const auto=get(keys.auto), old=decode(auto);
+      if(!critical && old.ok && now()-Date.parse(old.record.savedAt)<backupIntervalMs) return good();
+      if(old.ok) put(keys.previous,auto);
+      put(keys.auto,raw);
+      return good();
+    }catch{return fail("BACKUP_FAILED");}
+  }
+  function writeMain(raw){
+    try{put(keys.main,raw);baseline=raw;return decode(raw);}
+    catch{loaded=false;return fail("WRITE_FAILED_OR_UNVERIFIED");}
+  }
+  function save(payload,{critical=false}={}){
+    try{
+      const g=guard();if(!g.ok)return g;
+      const current=decode(baseline);
+      if(!current.ok && !(baseline===null&&freshAllowed()))return fail("RECOVERY_REQUIRED");
+      const next=encode(payload,current.ok?current.record.revision+1:1);
+      if(!next.ok)return next;
+      const backup=rotate(baseline,critical);
+      if(critical&&!backup.ok)return backup;
+      const result=writeMain(next.raw);
+      return result.ok?{...result,backupOk:backup.ok}:result;
+    }catch{return fail("STORAGE_UNAVAILABLE");}
+  }
+  function manualBackup(){
+    try{
+      const g=guard();if(!g.ok)return g;
+      if(!decode(baseline).ok)return fail("NO_VALID_SAVE");
+      put(keys.manual,baseline);return good();
+    }catch{return fail("BACKUP_FAILED");}
+  }
+  function exportSave(){
+    try{const raw=get(keys.main);const result=decode(raw);return result.ok?good({raw,record:result.record}):result;}
+    catch{return fail("STORAGE_UNAVAILABLE");}
+  }
+  function previewImport(raw){return decode(raw);}
+  // An import/restore overwrites the main record ONLY after an explicit caller confirmation.
+  // Future/old schema records are not downgraded by this generic module.
+  function replaceWith(raw,{confirmed=false}={}){
+    if(confirmed!==true)return fail("CONFIRM_REQUIRED");
+    try{
+      const g=guard();if(!g.ok)return g;
+      const incoming=decode(raw);if(!incoming.ok)return incoming;
+      const current=decode(baseline);
+      if(["FUTURE_SCHEMA","OLD_SCHEMA","WRONG_GAME"].includes(current.code))return fail("INCOMPATIBLE_CURRENT");
+      const next=encode(incoming.record.payload,Math.max(current.ok?current.record.revision:0,incoming.record.revision)+1);
+      if(!next.ok)return next;
+      if(baseline!==null){
+        // Prevent a repeated recovery from overwriting an earlier unresolved recovery copy.
+        const before=get(keys.before);
+        if(before!==null && before!==baseline) return fail("BEFORE_EXISTS_EXPORT_FIRST");
+        try{put(keys.before,baseline);}catch{return fail("BACKUP_FAILED");}
+      }
+      return writeMain(next.raw);
+    }catch{return fail("STORAGE_UNAVAILABLE");}
+  }
+  function restore(slot,options){
+    if(!["auto","previous","manual","before"].includes(slot))return fail("BAD_SLOT");
+    try{return replaceWith(get(keys[slot]),options);}catch{return fail("STORAGE_UNAVAILABLE");}
+  }
+  function exportRecovery(slot){
+    if(!["before","legacy-original","main","auto","previous","manual"].includes(slot))return fail("BAD_SLOT");
+    try{const raw=get(keys[slot]);return raw===null?fail("EMPTY"):good({raw});}catch{return fail("STORAGE_UNAVAILABLE");}
+  }
+  function clearRecoveryCopy({confirmed=false,exportedRaw}={}){
+    if(confirmed!==true || typeof exportedRaw!=="string")return fail("CONFIRM_REQUIRED");
+    try{
+      if(get(keys.before)!==exportedRaw)return fail("CONFLICT");
+      storage.removeItem(keys.before);
+      return get(keys.before)===null?good():fail("WRITE_FAILED_OR_UNVERIFIED");
+    }catch{return fail("STORAGE_UNAVAILABLE");}
+  }
+  function migrateLegacy({confirmed=false}={}){
+    if(confirmed!==true)return fail("CONFIRM_REQUIRED");
+    if(!legacy)return fail("NO_LEGACY_MAPPING");
+    try{
+      const g=guard();if(!g.ok)return g;
+      if(baseline!==null)return fail("MAIN_EXISTS");
+      if(get(keys["legacy-original"])!==null)return fail("RECOVERY_REQUIRED");
+      if(["auto","previous","manual","before"].some(slot=>get(keys[slot])!==null))return fail("RECOVERY_REQUIRED");
+      const raw=get(legacy.key);
+      if(raw===null)return fail("EMPTY");
+      if(raw.length>maxChars)return fail("TOO_LARGE");
+      let payload;
+      try{payload=legacy.convert(JSON.parse(raw));}catch{return fail("INVALID_LEGACY");}
+      const next=encode(payload,1);if(!next.ok)return next;
+      try{put(keys["legacy-original"],raw);}catch{return fail("BACKUP_FAILED");}
+      // Recheck old data and main before writing; localStorage is not a transactional lock.
+      if(get(legacy.key)!==raw||get(keys.main)!==null)return fail("CONFLICT");
+      return writeMain(next.raw);
+    }catch{return fail("STORAGE_UNAVAILABLE");}
+  }
+  return {load,save,listBackups,manualBackup,exportSave,previewImport,importSave:replaceWith,
+    restore,exportRecovery,clearRecoveryCopy,migrateLegacy,keys:Object.freeze(keys)};
+}
+
+// No skipWaiting or forced reload. Existing controlled pages must close naturally.
+async function monitorUpdate({navigatorObject=globalThis.navigator,onStatus=()=>{}}={}) {
+  if(!navigatorObject?.serviceWorker){onStatus("UNSUPPORTED");return null;}
+  try{
+    const registration=await navigatorObject.serviceWorker.register("./sw.js",{updateViaCache:"none"});
+    const report=()=>{
+      if(registration.waiting)onStatus("UPDATE_WAITING");
+      else if(registration.installing)onStatus("INSTALLING");
+      else if(navigatorObject.serviceWorker.controller)onStatus("CONTROLLED");
+      else onStatus("REOPEN_REQUIRED");
+    };
+    const observe=()=>{registration.installing?.addEventListener("statechange",report);report();};
+    registration.addEventListener("updatefound",observe);
+    navigatorObject.serviceWorker.addEventListener("controllerchange",report);
+    observe();return registration;
+  }catch{onStatus("REGISTRATION_FAILED");return null;}
+}
+function prepareToCloseForUpdate(saveStore,payload){
+  const result=saveStore.save(payload,{critical:true});
+  // UI must tell user the result; never message a waiting worker or reload here.
+  return result.ok?{ok:true,code:"SAFE_TO_CLOSE",record:result.record}:result;
+}
+
+return {createSaveStore,monitorUpdate,prepareToCloseForUpdate}})()
+</script>
 <script>
 const $=id=>document.getElementById(id),key='inf-v1',L=Math.log10,Z=-Infinity,A=(a,b)=>a===Z?b:b===Z?a:Math.max(a,b)+L(1+10**-Math.abs(a-b))
 const base=[8,65,800,15000,500000,5e7,5e10,5e14,5e19,5e25,5e33],names=['生産力','初期配備','コスト削減'],colors=['#68eddb','#78bcff','#ad9cff','#ed98d8','#ffc385','#f3dd89','#a2e499','#7dd3ff','#cc94fe','#fcaf95','#6ceaea']
@@ -155,18 +369,56 @@ window.addEventListener('blur',()=>endHold(true))
 
 function fresh(){endHold(true);pending=null;offered.length=0;if(s.stats)s.stats.round=last;s.p=s.t=Z;s.n=[L(1+(s.cleared&2?5:0)+(s.trial===1?0:5*s.l[1])+(s.trial===2?0:10*(s.lv?.[13]||0)+20*(s.lv?.[25]||0))),...Array(10).fill(Z)];if(s.trial!==2&&s.trial!==4&&s.lv?.[24])s.n[1]=0;s.b=base.map(()=>0)}
 fresh()
-let restoring=false,recovered=false
-try{let v=readCopy(key)
-if(!v&&localStorage.getItem(key)){
- const rawSave=localStorage.getItem(key)
- try{localStorage.setItem(key+'-original',rawSave)}catch{}
+let restoring=false,recovered=false,blocked='',vault,legacyRaw,needsMigration=false
+const prefix='diveiigame:infinity-incremental:'
+function stopWrite(reason){
+ blocked=reason
+ $('warn').textContent='保存停止　'+reason
+ $('status').textContent=''
+ $('saveNotice').hidden=false
+ $('saveReason').textContent=reason==='CONFLICT'||reason==='LEGACY_CHANGED'?'別の画面で記録が変わりました。現在の進行は保存されません。':'保存できません。バックアップを確認してください。'
+}
+function unpackState(v){
+ s=v;last=v.time;s.n=s.n.map(x=>x??Z);s.p??=Z;s.t??=Z
+}
+function snapshot(state){
+ return JSON.parse(JSON.stringify(state,function(k,v){
+  if(v===Z&&(this===state.n||this===state&&['p','t'].includes(k)||this===state.stats&&['pt','peak'].includes(k)||this===state.recent&&k==='pt'))return null
+  if(typeof v==='number'&&!Number.isFinite(v))throw Error('数値異常')
+  return v
+ }))
+}
+function compatible(v){return valid(v)&&!!v.stats&&!('schemaVersion' in v)}
+try{
+ vault=DIG.createSaveStore({gameId:'infinity-incremental',appVersion:'0.13.0',validate:compatible,
+ legacy:{key,convert:()=>snapshot(s)}})
+ const loaded=vault.load()
+ let v=loaded.ok?loaded.record.payload:null
+ if(loaded.code==='LEGACY_AVAILABLE'){
+ legacyRaw=localStorage.getItem(key)
+ const rawSave=legacyRaw
+ needsMigration=true
  try{
+
+
+
+
+
  const old=JSON.parse(rawSave)
  if(old&&!old.stats&&Number.isFinite(old.time)&&Number.isFinite(old.r)&&Number.isFinite(old.g)&&Array.isArray(old.n)&&[5,10,11].includes(old.n.length)&&Array.isArray(old.b)&&old.b.length===old.n.length&&old.l?.length===3&&old.n.every(x=>x===null||Number.isFinite(x))&&old.b.every(Number.isFinite))v=old
+ if(old&&'schemaVersion' in old){v=null;stopWrite('未知の保存形式')}
+ else if(valid(old))v=old
  }catch{}
-}
-if(!v){const any=[...['-auto','-older','-manual','-undo','-before']].map(k=>readCopy(key+k)).filter(Boolean).sort((a,b)=>b.time-a.time);if(any.length){v=any[0];recovered=true}}
-if(v){s=v;last=s.time;s.n=s.n.map(x=>x??Z);s.p??=Z;s.t??=Z}}catch{}
+ if(!v)stopWrite('旧記録を読み込めません')
+ }else if(!loaded.ok&&(loaded.code!=='EMPTY'||['-auto','-older','-manual','-before','-undo','-original'].some(k=>localStorage.getItem(key+k)!==null)))stopWrite(loaded.code)
+ if(v)unpackState(v)
+}catch{stopWrite('ストレージ利用不可')}
+window.addEventListener('storage',e=>{
+ if(e.key===null||e.key===key||e.key===prefix+'main')stopWrite(e.key===key?'LEGACY_CHANGED':'CONFLICT')
+})
+
+
+
 s.auto??=base.map(()=>false)
 const prices=[3,5,10,20,50,65,85,110,140,180,250],seconds=[10,5,2,1,.5],fees=[10,30,100,300]
 s.owned??=base.map((_,i)=>i<5&&i<s.r)
@@ -262,10 +514,11 @@ function warp(){
 }
 function genesis(){
  sync();if(s.cores<15||s.quest||s.trial)return
- const saved={...s}
+ if(!save(true))return
+ const saved=structuredClone(s)
  Object.assign(s,{era:s.era+1,r:0,g:0,l:[0,0,0],cores:0,power:0,plant:[0,0,0],bank:0,stars:base.map(()=>0),special:0,finish:0,study:0,end:0,legacy:0,oldTimer:false,lv:tech.map(()=>0),mat:0,rare:[0,0,0],jobs:[],queue:-1,loop:-1,autoBase:false,work:kinds.map(()=>({level:0,span:0,end:0,auto:false})),aa:false,ar:false})
  fresh()
- try{localStorage.setItem(key+'-before',JSON.stringify(saved));s.time=last;localStorage.setItem(key,JSON.stringify(s))}
+ try{writeSpecial('genesis',saved);if(!save(true))throw Error()}
  catch{ s=saved;$('warn').textContent='保存できないため創世を中止しました';return }
  stamp='';schedule();render();navigate(0);scrollBox.scrollTop=0
 }
@@ -378,7 +631,37 @@ function upgrade(){
  if(!count()||!cost||s.g<cost)return
  s.g-=cost;s.gear++;due=Math.min(due,Date.now()+gap());save();render()
 }
-function save(){if(restoring)return;try{s.time=last;localStorage.setItem(key,JSON.stringify(s));rotate();$('status').textContent='自動保存済み'}catch{$('warn').textContent='この環境では保存できません'}}
+function writeSpecial(slot,state){
+ if(blocked||restoring)throw Error()
+ const raw=JSON.stringify(snapshot(state))
+ localStorage.setItem(prefix+slot,raw)
+ if(localStorage.getItem(prefix+slot)!==raw)throw Error()
+}
+function save(critical=false){
+ if(restoring||blocked||!vault)return false
+ try{
+ s.time=last
+ const data=snapshot(s)
+ if(needsMigration){
+ if(localStorage.getItem(key)!==legacyRaw)throw Error('LEGACY_CHANGED')
+ const migrated=vault.migrateLegacy({confirmed:true})
+ if(!migrated.ok)throw Error(migrated.code)
+ needsMigration=false
+ const check=vault.load()
+ if(!check.ok||JSON.stringify(check.record.payload)!==JSON.stringify(data))throw Error('移行確認失敗')
+ }
+ const r=critical===true?DIG.prepareToCloseForUpdate(vault,data):vault.save(data)
+ if(!r.ok)throw Error(r.code)
+ $('warn').textContent=r.backupOk===false?'予備の保存に失敗':''
+ $('status').textContent='自動保存済み'
+ return true
+ }catch(e){stopWrite(e.message);return false}
+}
+$('saveReload').onclick=()=>{restoring=true;location.reload()}
+$('saveRescue').onclick=()=>{const a=document.createElement('a')
+ a.download='infinity-rescue-'+Date.now()+'.json'
+ a.href=URL.createObjectURL(new Blob([exportCode()],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+
 s.alerts??=true
 s.stats??={start:last,round:s.time?null:last,pt:null,peak:null,play:0,off:0,best:null,bought:0,gems:0,asc:0,research:0,mat:0}
 const titles=['初めての転生','通算5回転生','1周で100万Pt','1周で1e30 Pt','第5機を購入','自動化を5段解放','初研究完了','手動操業クリア','初めての超越']
@@ -450,26 +733,45 @@ function valid(v){
 function readCopy(k){
  try{const v=JSON.parse(localStorage.getItem(k));return valid(v)?v:null}catch{return null}
 }
-const backupNames=[['-manual','手動'],['-auto','自動'],['-older','前の自動'],['-undo','復元直前'],['-before','創世直前']]
+const backupNames=[['manual','手動'],['auto','自動'],['previous','前の自動'],['undo','復元直前'],['genesis','創世直前'],['before','復旧直前'],['-manual','旧版の手動'],['-auto','旧版の自動'],['-older','旧版の前の自動'],['-undo','旧版の復元直前'],['-before','旧版の創世直前']]
+function storedCopy(ext){
+ if(ext.startsWith('-'))return readCopy(key+ext)
+ if(['undo','genesis'].includes(ext))return readCopy(prefix+ext)
+ return vault?.listBackups().backups?.find(x=>x.slot===ext&&x.ok)?.record.payload
+}
 function refreshCopies(){
  $('copies').replaceChildren()
  for(const [ext,label] of backupNames){
- const v=readCopy(key+ext);if(!v)continue
+ const v=storedCopy(ext);if(!v||!compatible(v))continue
  const b=document.createElement('button');b.textContent=label+' ・ '+new Date(v.time).toLocaleString('ja-JP')+'　復元';b.onclick=()=>confirmCopy(v);$('copies').append(b)
  }
  $('notifyResearch').textContent='研究完了通知 '+(s.alerts?'ON':'OFF')
 }
 function confirmCopy(v){
  ask('この記録に戻す？',new Date(v.time).toLocaleString('ja-JP')+' 時点、通算転生 '+v.life+'回、創世 '+v.era+'回。現在の進行を置き換え、保存からの経過時間を反映します。今の状態は「復元直前」に残ります。','復元する',()=>{
- try{sync();s.time=last;localStorage.setItem(key+'-undo',JSON.stringify(s));localStorage.setItem(key,JSON.stringify(v));restoring=true;location.reload()}catch{$('msg').textContent='復元できませんでした。保存容量を確認してください。'}
+ try{
+ if(!compatible(v))throw Error()
+ if(blocked){
+ if(!vault||['CONFLICT','LEGACY_CHANGED','FUTURE_SCHEMA','OLD_SCHEMA','WRONG_GAME'].includes(blocked))throw Error()
+ const incoming=JSON.stringify({format:'diveiigame.save',gameId:'infinity-incremental',appVersion:'0.13.0',schemaVersion:1,revision:1,savedAt:new Date().toISOString(),payload:v})
+ const r=vault.importSave(incoming,{confirmed:true})
+ if(!r.ok)throw Error(r.code)
+ }else{
+ sync();if(!save(true))throw Error()
+ writeSpecial('undo',s)
+ const result=vault.save(v,{critical:true})
+ if(!result.ok){stopWrite(result.code);throw Error()}
+ }
+ restoring=true;location.reload()
+ }catch{$('msg').textContent='復元できませんでした。保存状態・容量を確認して開き直してください。'}
  })
 }
-function rotate(){
- const prev=readCopy(key+'-auto')
- if(prev&&Date.now()-prev.time<300000)return
- if(prev)localStorage.setItem(key+'-older',JSON.stringify(prev))
- localStorage.setItem(key+'-auto',JSON.stringify(s))
-}
+
+
+
+
+
+
 
 const tally=()=>s.tags.toString(2).split('1').length-1
 function award(){
@@ -876,7 +1178,7 @@ subTabs.forEach((b,i)=>b.onclick=()=>{
 $('recent').onclick=showReport
 $('notifyResearch').onclick=()=>{s.alerts=!s.alerts;save();refreshCopies()}
 $('manualSave').onclick=()=>{
- try{sync();save();localStorage.setItem(key+'-manual',JSON.stringify(s));refreshCopies();$('msg').textContent='手動バックアップを更新しました。'}catch{$('msg').textContent='保存できませんでした。ファイル保存をお試しください。'}
+ try{sync();if(!save(true)||!vault.manualBackup().ok)throw Error();refreshCopies();$('msg').textContent='手動バックアップを更新しました。'}catch{$('msg').textContent='保存できませんでした。ファイル保存をお試しください。'}
 }
 const transfer=$('transferStatus'),codeBox=$('transferCode')
 function exportCode(){sync();save();return JSON.stringify({game:'Infinity-10',state:{...s,time:last}})}
@@ -1041,17 +1343,38 @@ c.onwheel=e=>{e.preventDefault();change(e.clientX,e.clientY,Math.exp(-e.deltaY*.
 })()
 </script>
 <script>
-if('serviceWorker' in navigator){
- const state=document.getElementById('offlineState')
- navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
- navigator.serviceWorker.ready.then(()=>state.textContent='オフライン起動に対応済み')
- const check=()=>{if(reg.waiting&&navigator.serviceWorker.controller){
- const btn=document.createElement('button');btn.textContent='保存して最新版へ更新'
- btn.onclick=()=>{sync();save();navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload(),{once:true});reg.waiting?.postMessage('activate')}
- state.replaceChildren(btn)
- }}
- navigator.serviceWorker.ready.then(check);reg.addEventListener('updatefound',()=>reg.installing?.addEventListener('statechange',check))
- document.addEventListener('visibilitychange',()=>{if(!document.hidden){check();reg.update().catch(()=>{})}})
- }).catch(()=>state.textContent='オフライン準備未完了')
-}
+const stateLabel=$('offlineState')
+DIG.monitorUpdate({onStatus:async x=>{
+ const labels={UNSUPPORTED:'オフライン非対応',INSTALLING:'オフライン準備中',REGISTRATION_FAILED:'オフライン準備失敗',REOPEN_REQUIRED:'再起動して準備を完了'}
+ if(x==='UPDATE_WAITING'){
+ const btn=document.createElement('button');btn.textContent='更新前に保存する'
+ btn.onclick=()=>{sync();if(save(true))stateLabel.textContent='保存完了。すべての画面を閉じて開き直すと更新されます。'}
+ stateLabel.replaceChildren(btn)
+ }else if(x==='CONTROLLED'){
+ try{
+ const ver=await (await fetch('./version.json')).json()
+ if(ver.version!=='0.13.0'){stopWrite('バージョン不一致');stateLabel.textContent='更新を確認してください';return}
+ const list=await caches.keys()
+ const expected='infinity-'+new URL('./',location.href).href+'-0.13.0'
+ if(!list.includes(expected))throw Error()
+ const cache=await caches.open(expected)
+ const hits=await Promise.all(['index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','version.json'].map(f=>cache.match(new URL(f,location.href).href)))
+ if(hits.some(x=>!x))throw Error()
+ if(!(await navigator.serviceWorker.ready).waiting)stateLabel.textContent='オフライン起動に対応済み'
+ }catch{stateLabel.textContent='オフライン準備未完了'}
+ }else stateLabel.textContent=labels[x]||'準備中'
+}}).then(reg=>{if(reg)document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})})
 </script></html>
+
+
+
+
+
+
+
+
+
+
+
+
+
