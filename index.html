@@ -28,6 +28,21 @@ main.researchPage header span{font-size:0}main.researchPage header span:after{co
 .quick{background:#14353b;border:1px solid #36716e;color:#92f6de;font-size:13px;font-weight:700;min-height:40px;padding:7px 9px;white-space:nowrap}
 #jobs{font-size:14px;letter-spacing:0}#randomInfo{display:block;margin:3px 0 7px;font-size:11px}
 @media(max-width:360px){.quick{font-size:12px;padding:6px}#jobs{font-size:12px}}
+#tree #autoLab{border:1px solid #305659;background:#101f2a;border-radius:13px;padding:12px;margin:10px 0 14px}
+#autoLab summary{color:#86ecdb;cursor:pointer;font-weight:650;font-size:14px}
+#labState{float:right;color:#b6cadb;font-size:12px}
+#autoLab small{display:block;margin:8px 0;color:#b6cadb}
+#autoLab button{min-height:40px}
+#autoDraw{width:100%;background:#184743;color:#97ffeb;border-color:#35847c;font-weight:bold}
+#autoDraw.on{background:#432731;color:#ffc3be;border-color:#945962}
+#drawConfig>.row{margin:12px 0 6px}
+#drawCount{margin-right:auto;font-size:13px}
+#drawChoices .row{padding:5px 0;border-top:1px solid #253b49}
+#drawChoices button:first-child{text-align:left;flex:1;min-width:0}
+#drawChoices button[aria-pressed=true]{color:#8be8d9;background:#153739}
+#drawChoices button[data-rank="2"]{color:#ffda9d;border-color:#ab864f}
+#drawChoices button[data-rank="0"]{color:#aeb8cc}
+#autoLab [hidden]{display:none!important}
 </style><main>
 <header><span><strong>∞</strong> INCREMENTAL</span><button id=grove>世界樹</button><button id=round></button></header>
 <button id=tap><svg viewBox="0 0 400 196"><g id=waves fill="none" stroke-width=".8"></g></svg><div><small>保有ポイント</small><div id=num></div><b id=speed></b><div id=forecast></div><div id=tip></div></div></button>
@@ -64,6 +79,16 @@ main.researchPage header span{font-size:0}main.researchPage header span:after{co
 <div class=row><small id=workHint></small><button id=repeatBase style="flex:none"></button></div>
 <details><summary>資材と無限研究の仕組み</summary><p>資材研究は無料。種類ごとにLvが上がり、通常資材の収量が増えます。完了まで枠を使い、不在中も進行します。専門研究とは別枠です。設備増設で2枠、初超越で3枠、初創世で4枠。創世後も枠は維持されます。研究の種類と自動化は再解放が必要です。</p><p>無限研究はLv.2から研究論文、Lv.5から実験結果、Lv.10から革新的発見も消費します。必要数は段階的に増加。還元は通常資材のみです。</p></details>
 <div class=row><h3 id=jobs></h3><button class=quick id=randomTech>空き枠にランダム</button></div><small id=randomInfo></small><div id=running></div>
+<details id=autoLab>
+<summary>∞ ランダム自動研究<span id=labState></span></summary>
+<small id=labHint></small>
+<button id=autoDraw>自動抽選を開始</button>
+<div id=drawConfig>
+<div class=row><b id=drawCount></b><button id=drawAll>全選択</button><button id=drawNone>全解除</button></div>
+<div id=drawChoices></div>
+</div>
+<small id=drawHelp></small>
+</details>
 <div id=fields></div><div id=paths></div>
 <article><div><b id=nameTech></b><small id=effect></small><small id=fee></small></div><button class=buy id=go></button></article>
 <div class=row><button id=reserve></button><button id=repeat></button></div>
@@ -89,7 +114,7 @@ main.researchPage header span{font-size:0}main.researchPage header span:after{co
 <p id=msg role=status></p><small>端末のサイトデータを消すとバックアップも消えます。ファイルまたは保存コードを端末外にも残してください。</small>
 <h3>ゲーム内通知</h3><button id=notifyResearch></button>
 </div>
-</section><footer><span id=warn></span><span id=status></span>　v0.13.0</footer></div><nav aria-label="画面切替"><button class=active aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V10L9 6V10L15 6V10H21V20ZM7 15H8M12 15H13M17 15H18M17 10V3H20V10"/></svg>生産</button><button ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7H18L15 4M18 7L15 10M18 17H6L9 14M6 17L9 20"/></svg>自動化</button><button ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10A8 8 0 1 0 19 16M20 4V10H14M12 9V15M9 12H15"/></svg>転生</button><button ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H15M10 3V10L4 19Q3 21 6 21H18Q21 21 20 19L14 10V3M8 14H16"/></svg>研究</button><button ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6H20M4 12H20M4 18H20"/></svg>メニュー</button></nav>
+</section><footer><span id=warn></span><span id=status></span>　v0.14.0</footer></div><nav aria-label="画面切替"><button class=active aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V10L9 6V10L15 6V10H21V20ZM7 15H8M12 15H13M17 15H18M17 10V3H20V10"/></svg>生産</button><button ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7H18L15 4M18 7L15 10M18 17H6L9 14M6 17L9 20"/></svg>自動化</button><button ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10A8 8 0 1 0 19 16M20 4V10H14M12 9V15M9 12H15"/></svg>転生</button><button ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H15M10 3V10L4 19Q3 21 6 21H18Q21 21 20 19L14 10V3M8 14H16"/></svg>研究</button><button ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6H20M4 12H20M4 18H20"/></svg>メニュー</button></nav>
 <div id=toast hidden role=status></div><dialog id=away><small id=awayTime></small><h2 id=awayPt></h2><div id=awayList></div><small>獲得分は反映済みです。</small><button class=on onclick="this.closest('dialog').close()">続ける</button></dialog><dialog id=modal><h3 id=title></h3><p id=desc></p><div class=row><button onclick="this.closest('dialog').close()">閉じる</button><button class=on id=yes>転生する</button></div></dialog></main>
 <aside hidden id="saveNotice" style="position:fixed;top:env(safe-area-inset-top,0);left:3%;width:94%;background:#482423;color:white;z-index:2000;padding:10px;border:1px solid salmon;border-radius:12px;font-size:13px"><div id="saveReason"></div><button id="saveRescue">現在の状態を書出し</button><button id="saveReload">保存せず再読込</button><button onclick="this.parentNode.hidden=true">閉じる</button></aside>
 <script>
@@ -388,9 +413,13 @@ function snapshot(state){
   return v
  }))
 }
-function compatible(v){return valid(v)&&!!v.stats&&!('schemaVersion' in v)}
+function drawValid(v){
+ const a=v?.randomStudy
+ return a===undefined||!!a&&typeof a.enabled==='boolean'&&Array.isArray(a.ranks)&&a.ranks.length===35&&a.ranks.every(x=>Number.isInteger(x)&&x>=-1&&x<=2)&&(!a.enabled||v.loop===-1&&(v.era>0||v.cores>=1))
+}
+function compatible(v){return drawValid(v)&&valid(v)&&!!v.stats&&!('schemaVersion' in v)}
 try{
- vault=DIG.createSaveStore({gameId:'infinity-incremental',appVersion:'0.13.0',validate:compatible,
+ vault=DIG.createSaveStore({gameId:'infinity-incremental',appVersion:'0.14.0',validate:compatible,
  legacy:{key,convert:()=>snapshot(s)}})
  const loaded=vault.load()
  let v=loaded.ok?loaded.record.payload:null
@@ -516,6 +545,7 @@ function genesis(){
  sync();if(s.cores<15||s.quest||s.trial)return
  if(!save(true))return
  const saved=structuredClone(s)
+ if(s.randomStudy)s.randomStudy.enabled=false
  Object.assign(s,{era:s.era+1,r:0,g:0,l:[0,0,0],cores:0,power:0,plant:[0,0,0],bank:0,stars:base.map(()=>0),special:0,finish:0,study:0,end:0,legacy:0,oldTimer:false,lv:tech.map(()=>0),mat:0,rare:[0,0,0],jobs:[],queue:-1,loop:-1,autoBase:false,work:kinds.map(()=>({level:0,span:0,end:0,auto:false})),aa:false,ar:false})
  fresh()
  try{writeSpecial('genesis',saved);if(!save(true))throw Error()}
@@ -563,14 +593,31 @@ function launch(i,t){
  let cost=price(i),span=lengthOf(i)
  needs(i).forEach((n,k)=>{s.rare[k]-=n;if(report)report.spent[k]+=n});if(report)report.used+=cost;s.mat-=cost;s.jobs.push({i,cost,span,end:t+span*1000});return true
 }
+const endless=tech.map((_,i)=>i).filter(infinite)
+const drawOn=()=>has(1)&&s.loop<0&&!!s.randomStudy?.enabled
+const rankOf=i=>s.era===0?1:(s.randomStudy?.ranks[i]??1)<0?-1:s.era<3?1:(s.randomStudy?.ranks[i]??1)
+function drawConfig(){
+ return s.randomStudy??={enabled:false,ranks:tech.map(()=>1)}
+}
+function drawNext(t){
+ if(!drawOn()||s.queue>=0)return
+ while(s.jobs.length<slots()){
+  const pool=endless.filter(i=>rankOf(i)>=0&&eligibleRandom(i))
+  if(!pool.length)return
+  const best=Math.max(...pool.map(rankOf))
+  const picks=pool.filter(i=>rankOf(i)===best)
+  if(!launch(picks[Math.floor(Math.random()*picks.length)],t))return
+ }
+}
 function dispatch(t){
  s.work.forEach((w,i)=>{if(w.auto&&autoWork(i))launchWork(i,t)})
  if(s.queue>=0){if(!launch(s.queue,t))return;s.queue=-1}
  if(lv(8)&&s.loop>=0)launch(s.loop,t)
+ else drawNext(t)
 }
 // Only combine repeats once no production multiplier can change.
 function catchUp(now){
- if(!report||s.jobs.length||s.finish||s.queue>=0||s.loop>=0||s.oldTimer||
+ if(!report||s.jobs.length||s.finish||s.queue>=0||s.loop>=0||s.oldTimer||drawOn()&&endless.some(i=>rankOf(i)>=0&&allowed(i))||
     s.work.some(w=>!w.end||!w.auto||w.level<1))return false
  const next=[6,12,20,30,50,75,100,150,200,300].find(v=>v>s.t)
  const dt=(now-last)/1000
@@ -753,7 +800,7 @@ function confirmCopy(v){
  if(!compatible(v))throw Error()
  if(blocked){
  if(!vault||['CONFLICT','LEGACY_CHANGED','FUTURE_SCHEMA','OLD_SCHEMA','WRONG_GAME'].includes(blocked))throw Error()
- const incoming=JSON.stringify({format:'diveiigame.save',gameId:'infinity-incremental',appVersion:'0.13.0',schemaVersion:1,revision:1,savedAt:new Date().toISOString(),payload:v})
+ const incoming=JSON.stringify({format:'diveiigame.save',gameId:'infinity-incremental',appVersion:'0.14.0',schemaVersion:1,revision:1,savedAt:new Date().toISOString(),payload:v})
  const r=vault.importSave(incoming,{confirmed:true})
  if(!r.ok)throw Error(r.code)
  }else{
@@ -851,7 +898,7 @@ function automate(){if(manual())return;for(let i=base.length-1;i>=0;i--)if(s.own
 
 const normal=()=>L(180)+lv(10)*L(.8)+s.r*L(1.5),threshold=()=>s.quest?Math.max(trials[s.quest-1][1],normal()):normal(),raw=()=>Math.max(0,1+Math.floor((s.t-threshold())/2)),reward=()=>raw()?raw()+extra():0
 function rebirth(){sync();if(!reward())return;if(!s.quest&&!s.trial&&s.stats.round!=null)s.stats.best=Math.min(s.stats.best??Infinity,(last-s.stats.round)/1000)
- s.stats.gems+=reward();s.stats.mat+=5*lv(12);s.g+=reward();s.mat+=5*lv(12);s.r++;s.life++;if(s.quest){s.cleared|=1<<(s.quest-1);s.won=cleared(1);s.quest=0}award();fresh();save();render()}
+ s.stats.gems+=reward();s.stats.mat+=5*lv(12);s.g+=reward();s.mat+=5*lv(12);s.r++;s.life++;if(s.quest){s.cleared|=1<<(s.quest-1);s.won=cleared(1);s.quest=0}award();fresh();if(drawOn())dispatch(last);save();render()}
 function skill(i){sync();let price=s.l[i]+1;if(s.g<price)return;s.g-=price;s.l[i]++;if(i===1&&s.trial!==1)s.n[0]=A(s.n[0],L(5));save();render()}
 function rows(id,list,fn){$(id).innerHTML=list.map((_,i)=>'<article><i style="--c:'+colors[i]+'">'+String(i+1).padStart(2,'0')+'</i><div><b></b><small></small></div><button class=buy></button></article>').join('')
 return [...$(id).children].map((a,i)=>{let b=a.lastChild;b.onclick=()=>fn(i);return (name,info,label,disabled)=>{a.querySelector('b').textContent=name;a.querySelector('small').textContent=info;b.textContent=label;b.disabled=disabled&&hold?.button!==b}})}
@@ -1024,10 +1071,49 @@ function workView(){
 }
 
 $('reserve').onclick=()=>changeTech(()=>{if(s.queue>=0)s.queue=-1;else if(lv(7)&&allowed(selected))s.queue=selected})
-$('repeat').onclick=()=>changeTech(()=>{if(s.loop>=0)s.loop=-1;else if(lv(8)&&infinite(selected)&&unlocked(selected))s.loop=selected})
+$('repeat').onclick=()=>changeTech(()=>{if(s.loop>=0)s.loop=-1;else if(lv(8)&&infinite(selected)&&unlocked(selected)){if(s.randomStudy)s.randomStudy.enabled=false;s.loop=selected}})
+function configureDraw(fn){
+ if(!has(1))return
+ changeTech(()=>{
+  const a=drawConfig();fn(a)
+  if(!endless.some(i=>rankOf(i)>=0))a.enabled=false
+ })
+}
+$('autoDraw').onclick=()=>configureDraw(a=>{a.enabled=!a.enabled;if(a.enabled)s.loop=-1})
+$('drawAll').onclick=()=>configureDraw(a=>{for(const i of endless)if(a.ranks[i]<0)a.ranks[i]=1})
+$('drawNone').onclick=()=>configureDraw(a=>{a.ranks.fill(-1)})
+const drawRows=endless.map(i=>{
+ const row=document.createElement('div'),pick=document.createElement('button'),level=document.createElement('button')
+ row.className='row';row.append(pick,level);$('drawChoices').append(row)
+ pick.onclick=()=>configureDraw(a=>{a.ranks[i]=a.ranks[i]<0?1:-1})
+ level.onclick=()=>configureDraw(a=>{if(s.era>=3&&rankOf(i)>=0)a.ranks[i]=(rankOf(i)+1)%3})
+ return ()=>{
+  const rank=rankOf(i),name=tech[i][0]
+  pick.setAttribute('aria-pressed',String(rank>=0))
+  pick.textContent=(rank>=0?'✓ ':'＋ ')+name+' ・ '+(busy(i)?'進行中':unlocked(i)?'Lv.'+lv(i):'未解放')
+  level.hidden=s.era<3;level.disabled=rank<0;level.dataset.rank=rank
+  level.textContent=rank<0?'対象外':'優先度 '+['低','中','高'][rank]
+  level.setAttribute('aria-label',name+' '+level.textContent)
+ }
+})
+function drawView(){
+ const active=drawOn(),open=has(1),chosen=endless.filter(i=>rankOf(i)>=0)
+ const state=!open?'初超越で解放':!active?'OFF':s.queue>=0?'予約待ち':s.jobs.length>=slots()?'ON ・ 満枠':!chosen.some(allowed)?'ON ・ 研究待ち':'ON ・ 資材待ち'
+ $('labState').textContent=state
+ $('labHint').textContent='予約が最優先。必要な資材がそろった無限研究だけを抽選し、空き枠を埋めます。不在中も継続します。'
+ $('autoDraw').hidden=!open
+ $('autoDraw').disabled=!active&&!chosen.length
+ $('autoDraw').textContent=active?'自動抽選を停止':!chosen.length?'対象を選んでください':s.loop>=0?'指定反復から自動抽選に切替':'自動抽選を開始'
+ $('autoDraw').classList.toggle('on',active)
+ $('drawConfig').hidden=!s.era
+ $('drawCount').textContent='対象 '+chosen.length+' / '+endless.length
+ if(s.era)drawRows.forEach(f=>f())
+ $('drawHelp').textContent=(!s.era?'初創世で対象を選択できます。':s.era<3?'創世3回で優先度を設定できます。':'優先度をタップして中→高→低。開始できる中で最も高いグループから抽選します。')+' 停止しても進行中の研究は完了します。創世時は対象と優先度を残してOFFになります。'
+}
 function treeView(){
- let key=[Math.floor(last/1000),s.mat,s.end,s.jobs.length,selected,s.study].join('/')
+ let key=[Math.floor(last/1000),s.mat,s.end,s.jobs.length,selected,s.study,s.cores,s.era].join('/')
  if(stamp===key)return;stamp=key
+ drawView()
  $('stock').textContent='研究資材　'+s.mat.toLocaleString()
  workView()
  $('jobs').textContent='専門研究　'+s.jobs.length+' / '+slots()+' 枠'
@@ -1055,8 +1141,8 @@ function treeView(){
  $('go').disabled=!can||full||price(i)>s.mat||shortage(i)
  $('go').textContent=full&&can?'満枠':'開始'
  $('reserve').hidden=!lv(7);$('reserve').disabled=s.queue<0&&!can;$('reserve').textContent=s.queue<0?'次に予約':'予約解除'
- $('repeat').hidden=!lv(8);$('repeat').disabled=s.loop<0&&(!infinite(i)||!unlocked(i));$('repeat').textContent=s.loop<0?'∞ 自動研究':'自動研究を停止'
- $('plan').textContent=(s.queue>=0?'予約：'+tech[s.queue][0]+'　':'')+(s.loop>=0?'自動：'+tech[s.loop][0]:'')+(s.queue>=0||s.loop>=0?'（予約優先・資材が貯まり次第開始）':'')
+ $('repeat').hidden=!lv(8);$('repeat').disabled=s.loop<0&&(!infinite(i)||!unlocked(i));$('repeat').textContent=s.loop<0?(drawOn()?'指定反復に切替':'∞ 自動研究'):'自動研究を停止'
+ $('plan').textContent=(drawOn()?'∞ 自動抽選 ON　':'')+(s.queue>=0?'予約：'+tech[s.queue][0]+'　':'')+(s.loop>=0?'自動：'+tech[s.loop][0]:'')+(s.queue>=0||s.loop>=0?'（予約優先・資材が貯まり次第開始）':'')
  const waiting=s.queue>=0?s.queue:s.loop
  if(waiting>=0&&!busy(waiting)&&shortage(waiting))$('plan').textContent+='　不足あり：'+bill(waiting)
  $('legacy').textContent='上から左右に分岐。どちらも取得できます。∞は繰り返し研究できます。全研究は超越後も維持。'+(s.legacy?' 旧研究 '+s.legacy+' Lv分の生産倍率も維持。':'')
@@ -1225,7 +1311,7 @@ $('selectFile').onchange=async e=>{
 function readTransfer(text){
  if(text.length>200000)throw Error()
  const {game,state:v}=JSON.parse(text)
- if(game!=='Infinity-10'||!valid(v)||!v.stats||v.time>Date.now()+60000)throw Error()
+ if(game!=='Infinity-10'||!drawValid(v)||!valid(v)||!v.stats||v.time>Date.now()+60000)throw Error()
  for(const [k,x] of Object.entries(s)){
  if(['recent','p','t','stats','lot','budget'].includes(k))continue
  if(typeof x==='number'&&!Number.isFinite(v[k])||typeof x==='boolean'&&typeof v[k]!=='boolean')throw Error()
@@ -1353,9 +1439,9 @@ DIG.monitorUpdate({onStatus:async x=>{
  }else if(x==='CONTROLLED'){
  try{
  const ver=await (await fetch('./version.json')).json()
- if(ver.version!=='0.13.0'){stopWrite('バージョン不一致');stateLabel.textContent='更新を確認してください';return}
+ if(ver.version!=='0.14.0'){stopWrite('バージョン不一致');stateLabel.textContent='更新を確認してください';return}
  const list=await caches.keys()
- const expected='infinity-'+new URL('./',location.href).href+'-0.13.0'
+ const expected='infinity-'+new URL('./',location.href).href+'-0.14.0'
  if(!list.includes(expected))throw Error()
  const cache=await caches.open(expected)
  const hits=await Promise.all(['index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','version.json'].map(f=>cache.match(new URL(f,location.href).href)))
