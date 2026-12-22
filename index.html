@@ -101,7 +101,7 @@ main.researchPage header span{font-size:0}main.researchPage header span:after{co
 <h3 id=since></h3><div id=stats></div><small>最速転生は計測開始後に始めた通常周回が対象。不在時間を含みます。</small>
 </div>
 <div id=savePanel hidden>
-<small>共通基盤 v0.1.0</small><div id="offlineState" role="status"></div><h3>バックアップ</h3>
+<small>DiveⅡCore v0.2.0</small><div id="offlineState" role="status"></div><h3>バックアップ</h3>
 <p>このブラウザに5秒ごとに保存。約5分ごとに自動バックアップを2世代残します。</p>
 <div class=row><button class=on id=manualSave>今の状態を残す</button><button id=download>ファイル保存</button></div>
 <p id=transferStatus role=status style="color:#85ecda"></p>
@@ -114,12 +114,12 @@ main.researchPage header span{font-size:0}main.researchPage header span:after{co
 <p id=msg role=status></p><small>端末のサイトデータを消すとバックアップも消えます。ファイルまたは保存コードを端末外にも残してください。</small>
 <h3>ゲーム内通知</h3><button id=notifyResearch></button>
 </div>
-</section><footer><span id=warn></span><span id=status></span>　v0.14.0</footer></div><nav aria-label="画面切替"><button class=active aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V10L9 6V10L15 6V10H21V20ZM7 15H8M12 15H13M17 15H18M17 10V3H20V10"/></svg>生産</button><button ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7H18L15 4M18 7L15 10M18 17H6L9 14M6 17L9 20"/></svg>自動化</button><button ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10A8 8 0 1 0 19 16M20 4V10H14M12 9V15M9 12H15"/></svg>転生</button><button ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H15M10 3V10L4 19Q3 21 6 21H18Q21 21 20 19L14 10V3M8 14H16"/></svg>研究</button><button ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6H20M4 12H20M4 18H20"/></svg>メニュー</button></nav>
+</section><footer><span id=warn></span><span id=status></span>　v0.14.1</footer></div><nav aria-label="画面切替"><button class=active aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V10L9 6V10L15 6V10H21V20ZM7 15H8M12 15H13M17 15H18M17 10V3H20V10"/></svg>生産</button><button ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7H18L15 4M18 7L15 10M18 17H6L9 14M6 17L9 20"/></svg>自動化</button><button ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10A8 8 0 1 0 19 16M20 4V10H14M12 9V15M9 12H15"/></svg>転生</button><button ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H15M10 3V10L4 19Q3 21 6 21H18Q21 21 20 19L14 10V3M8 14H16"/></svg>研究</button><button ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6H20M4 12H20M4 18H20"/></svg>メニュー</button></nav>
 <div id=toast hidden role=status></div><dialog id=away><small id=awayTime></small><h2 id=awayPt></h2><div id=awayList></div><small>獲得分は反映済みです。</small><button class=on onclick="this.closest('dialog').close()">続ける</button></dialog><dialog id=modal><h3 id=title></h3><p id=desc></p><div class=row><button onclick="this.closest('dialog').close()">閉じる</button><button class=on id=yes>転生する</button></div></dialog></main>
 <aside hidden id="saveNotice" style="position:fixed;top:env(safe-area-inset-top,0);left:3%;width:94%;background:#482423;color:white;z-index:2000;padding:10px;border:1px solid salmon;border-radius:12px;font-size:13px"><div id="saveReason"></div><button id="saveRescue">現在の状態を書出し</button><button id="saveReload">保存せず再読込</button><button onclick="this.parentNode.hidden=true">閉じる</button></aside>
 <script>
 const DIG=(()=>{
-// DiveII Game Core 0.1.0 — explicit, game-local storage; no automatic destructive recovery.
+// DiveⅡCore 0.2.0
 const FORMAT = "diveiigame.save";
 const ID = /^[a-z0-9][a-z0-9-]{0,62}$/;
 const VERSION = /^\d+\.\d+\.\d+$/;
@@ -147,6 +147,7 @@ function createSaveStore({gameId, appVersion, schemaVersion=1, validate,
       const v=JSON.parse(raw);
       if(!v || v.format!==FORMAT) return fail("BAD_FORMAT");
       if(v.gameId!==gameId) return fail("WRONG_GAME");
+      if(("slot" in v||"versionId" in v||"parentVersionId" in v)&&!identityOK(v,"main"))return fail("BAD_IDENTITY");
       if(!Number.isSafeInteger(v.schemaVersion) || v.schemaVersion<1) return fail("BAD_SCHEMA");
       if(v.schemaVersion!==schemaVersion) return fail(v.schemaVersion>schemaVersion?"FUTURE_SCHEMA":"OLD_SCHEMA");
       if(typeof v.appVersion!=="string" || !VERSION.test(v.appVersion) ||
@@ -160,7 +161,7 @@ function createSaveStore({gameId, appVersion, schemaVersion=1, validate,
     try{
       // Reject non-JSON values rather than silently converting numbers to null or dropping fields.
       const raw=JSON.stringify({format:FORMAT,gameId,schemaVersion,appVersion,
-        revision,savedAt:new Date(now()).toISOString(),payload},(k,v)=>{
+        ...stamp(decode(baseline).record),revision,savedAt:new Date(now()).toISOString(),payload},(k,v)=>{
           if(v===undefined || typeof v==="function" || typeof v==="symbol" ||
              (typeof v==="number"&&!Number.isFinite(v))) throw new Error("Invalid JSON value");
           return v;
@@ -304,7 +305,22 @@ function createSaveStore({gameId, appVersion, schemaVersion=1, validate,
   return {load,save,listBackups,manualBackup,exportSave,previewImport,importSave:replaceWith,
     restore,exportRecovery,clearRecoveryCopy,migrateLegacy,keys:Object.freeze(keys)};
 }
-
+// DiveⅡCore 0.2.0. Revision identity is independent of device clocks.
+function stamp(previous, slot='main') {
+  return {slot,versionId:crypto.randomUUID(),parentVersionId:previous?.versionId??null}
+}
+function identityOK(r,slot) {
+  const id=x=>typeof x==='string'&&/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(x)
+  return r.slot===slot && id(r.versionId) && (r.parentVersionId===null||id(r.parentVersionId)) && r.parentVersionId!==r.versionId
+}
+// Compare validated snapshots only. Unknown ancestry must never discard either branch.
+function compareVersions(a,b){
+  if(!a||!b||!identityOK(a,a.slot)||!identityOK(b,a.slot)||a.gameId!==b.gameId||a.schemaVersion!==b.schemaVersion)throw Error('incompatible')
+  if(a.versionId===b.versionId&&JSON.stringify(a)===JSON.stringify(b))return {status:'duplicate',keep:[a]}
+  if(a.parentVersionId===b.versionId&&a.revision===b.revision+1)return {status:'stale',keep:[a]}
+  if(b.parentVersionId===a.versionId&&b.revision===a.revision+1)return {status:'next',keep:[b]}
+  return {status:'conflict',keep:[a,b]}
+}
 // No skipWaiting or forced reload. Existing controlled pages must close naturally.
 async function monitorUpdate({navigatorObject=globalThis.navigator,onStatus=()=>{}}={}) {
   if(!navigatorObject?.serviceWorker){onStatus("UNSUPPORTED");return null;}
@@ -327,7 +343,6 @@ function prepareToCloseForUpdate(saveStore,payload){
   // UI must tell user the result; never message a waiting worker or reload here.
   return result.ok?{ok:true,code:"SAFE_TO_CLOSE",record:result.record}:result;
 }
-
 return {createSaveStore,monitorUpdate,prepareToCloseForUpdate}})()
 </script>
 <script>
@@ -419,7 +434,7 @@ function drawValid(v){
 }
 function compatible(v){return drawValid(v)&&valid(v)&&!!v.stats&&!('schemaVersion' in v)}
 try{
- vault=DIG.createSaveStore({gameId:'infinity-incremental',appVersion:'0.14.0',validate:compatible,
+ vault=DIG.createSaveStore({gameId:'infinity-incremental',appVersion:'0.14.1',validate:compatible,
  legacy:{key,convert:()=>snapshot(s)}})
  const loaded=vault.load()
  let v=loaded.ok?loaded.record.payload:null
@@ -800,7 +815,7 @@ function confirmCopy(v){
  if(!compatible(v))throw Error()
  if(blocked){
  if(!vault||['CONFLICT','LEGACY_CHANGED','FUTURE_SCHEMA','OLD_SCHEMA','WRONG_GAME'].includes(blocked))throw Error()
- const incoming=JSON.stringify({format:'diveiigame.save',gameId:'infinity-incremental',appVersion:'0.14.0',schemaVersion:1,revision:1,savedAt:new Date().toISOString(),payload:v})
+ const incoming=JSON.stringify({format:'diveiigame.save',gameId:'infinity-incremental',appVersion:'0.14.1',schemaVersion:1,revision:1,savedAt:new Date().toISOString(),payload:v})
  const r=vault.importSave(incoming,{confirmed:true})
  if(!r.ok)throw Error(r.code)
  }else{
@@ -1439,9 +1454,9 @@ DIG.monitorUpdate({onStatus:async x=>{
  }else if(x==='CONTROLLED'){
  try{
  const ver=await (await fetch('./version.json')).json()
- if(ver.version!=='0.14.0'){stopWrite('バージョン不一致');stateLabel.textContent='更新を確認してください';return}
+ if(ver.version!=='0.14.1'){stopWrite('バージョン不一致');stateLabel.textContent='更新を確認してください';return}
  const list=await caches.keys()
- const expected='infinity-'+new URL('./',location.href).href+'-0.14.0'
+ const expected='infinity-'+new URL('./',location.href).href+'-0.14.1'
  if(!list.includes(expected))throw Error()
  const cache=await caches.open(expected)
  const hits=await Promise.all(['index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','version.json'].map(f=>cache.match(new URL(f,location.href).href)))

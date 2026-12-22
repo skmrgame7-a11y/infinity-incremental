@@ -1,7 +1,7 @@
-const prefix='infinity-'+self.registration.scope+'-',cacheName=prefix+'0.14.0'
+const prefix='infinity-'+self.registration.scope+'-',cacheName=prefix+'0.14.1'
 const files=['index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','version.json'].map(f=>new URL(f,self.registration.scope).href)
 
-const version='0.14.0'
+const version='0.14.1'
 const matches=async r=>r&&r.ok&&(await r.clone().text()).includes('v'+version+'</footer>')
 self.oninstall=e=>e.waitUntil((async()=>{
  const c=await caches.open(cacheName)
