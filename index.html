@@ -43,13 +43,13 @@ main.researchPage header span{font-size:0}main.researchPage header span:after{co
 #drawChoices button[data-rank="2"]{color:#ffda9d;border-color:#ab864f}
 #drawChoices button[data-rank="0"]{color:#aeb8cc}
 #autoLab [hidden]{display:none!important}
-</style><main>
+button.limit{flex:none;min-width:68px;min-height:44px}button.limit.on{color:#80ffdf;background:#143e3c;border-color:#47a99b}</style><main>
 <header><span><strong>∞</strong> INCREMENTAL</span><button id=grove>世界樹</button><button id=round></button></header>
 <button id=tap><svg viewBox="0 0 400 196"><g id=waves fill="none" stroke-width=".8"></g></svg><div><small>保有ポイント</small><div id=num></div><b id=speed></b><div id=forecast></div><div id=tip></div></div></button>
 <div class=row><b id=goal></b><small id=total></small></div><progress id=bar max=1></progress>
 <small id=notice></small><div id=scroll>
 <section><div class=row><small><span id=highest>第10</span> → … → 第2 → 第1 → Pt</small><button class=quick id=buyAll>上位から全購入</button></div><div id=lots role=group aria-label="購入台数"><button>×1</button><button>×10</button><button>×100</button><button>次の10</button><button>MAX</button></div><details><summary>生産の連鎖って？</summary><p>第1機だけがポイントを作ります。第2機は第1機を、第3機は第2機を増やします。第4機以降も同じ仕組みです。</p><p>たとえば強化前の第2機が1台なら、10秒で第1機が0.95台増え、毎秒の収入が0.95 Pt増えます。端数もすぐに生産に参加します。</p><p>10秒後の予測には全段の連鎖を含めます。自動購入を含む新たな購入や強化は含みません。倍率ボーナスに数えるのは購入した台数だけです。</p><p>「上位から全購入」は購入モードに関係なく、上位機から残りPtで買えるだけ順番に購入します。「次の10」は購入済み台数が次の10の倍数になるまで購入します。連鎖で増えた台数は含みません。まとめ買いでは、次の1台の価格とまとめ買いの合計額を表示します。1台ごとに価格が上がります。表示は端数を丸め、購入判定には丸める前の値を使います。</p></details><small id=holdHint>購入ボタンを長押しで連続購入</small><div id=machines></div><small><span id=mult>10台購入ごとに第1機は×2。第2機以降は最初の60台まで×1.6、以降は×1.14。</span></small></section>
-<section hidden><div class=row><h3>自動購入</h3><span id=autoTab></span></div><div class=row><b id=unlock style="color:#71f6db"></b><button id=all></button></div><article><div><b id=level></b><small id=interval></small></div><button class=buy id=upgrade></button></article><small>好きな段から永久解放。解放時に自動でONになります。</small><article><div><b>自動購入の予算</b><small id=budgetHelp></small></div><select id=budget aria-label="自動購入の予算" style="padding:10px;color:#82fada;background:#101b2a;border:1px solid #395360;border-radius:10px;font-size:16px"><option value="0">最大</option><option value="50">50%</option><option value="65">65%</option><option value="75">75%</option></select></article><div id=bots></div><details><summary>購入の順番と速度</summary><p>画面を開いている間、ONの段を最上位機側から順に、各段で残りPtの設定割合まで（初期上限50%、買付で65%、一括調達で75%）使って購入します。不在中も生産は続きます。</p><p>全段共通で10秒 → 5秒 → 2秒 → 1秒 → 0.5秒。強化費用は順に◇10、30、100、300。転生後も解放と速度は残ります。</p></details><h3>自動転生</h3><article><div><label>◇ <input type=number min=1 max=999999 step=1 id=target> 個以上</label><small id=arInfo></small></div><button id=ar></button></article></section>
+<section hidden><div class=row><h3>自動購入</h3><span id=autoTab></span></div><div class=row><b id=unlock style="color:#71f6db"></b><button id=all></button></div><article><div><b id=level></b><small id=interval></small></div><button class=buy id=upgrade></button></article><small>好きな段から永久解放。解放時に自動でONになります。</small><article><div><b>自動購入の予算</b><small id=budgetHelp></small></div><select id=budget aria-label="自動購入の予算" style="padding:10px;color:#82fada;background:#101b2a;border:1px solid #395360;border-radius:10px;font-size:16px"><option value="0">最大</option><option value="50">50%</option><option value="65">65%</option><option value="75">75%</option></select></article><div id=bots></div><details><summary>購入の順番と速度</summary><p>画面を開いている間、ONの段を最上位機側から順に、各段で残りPtの設定割合まで（初期上限50%、買付で65%、一括調達で75%）使って購入します。不在中も生産は続きます。</p><p>全段共通で10秒 → 5秒 → 2秒 → 1秒 → 0.5秒。強化費用は順に◇10、30、100、300。転生後も解放と速度は残ります。</p></details><h3>自動転生</h3><article><div><label>◇ <input type=number min=1 max=999999 step=1 id=target> 個以上</label><small id=arInfo></small></div><button id=ar></button></article><article id="keepRPanel"><div><b>超越可能時の自動転生</b><small>継続すると超越可能でも転生します。自動超越がONの間は超越を優先します。</small></div><button id="keepR" class="limit" aria-label="超越可能時の自動転生も継続">停止</button></article></section>
 <section hidden><div class=row><b id=gem></b><small>永久能力は転生後も有効</small></div><div id=skills></div><p id=next></p><button id=reset></button><p>転生するとポイントと生産機が初期状態に戻ります。未使用のクリスタルと永久能力はすべて残ります。</p><div class=row><h3>上位転生</h3><span id=labTab></span></div><article><div><b id=core></b><small id=ascInfo></small><progress id=roundBar max=5></progress><small id=ptGoal></small><progress id=pointBar max=1></progress></div><button class=buy id=asc>超越</button></article><small>Ptバーは桁数の進み具合です。超越で周回数・Pt・生産機を初期化。結晶核1個につきPt生産×3。クリスタルと全ての永久強化は残ります。</small><details id=road><summary>超越の解放一覧</summary><div id=milestones></div></details>
 <div id=cosmos>
 <h3>結晶炉</h3><article><div><b id=power></b><small id=flow></small></div><button id=convert>60秒分を貯蔵</button></article>
@@ -57,7 +57,7 @@ main.researchPage header span{font-size:0}main.researchPage header span:after{co
 <small>不在時間の10%を貯蔵。1回最大10分、生産と研究を進めます。自動購入・転生・発電は対象外。</small>
 <div id=plants></div>
 <details id=modePanel><summary>超越チャレンジ</summary><p>挑戦開始で今周のPtと生産機を初期化。通常転生は可能。自動転生・自動超越は停止します。孤独以外は制約下で超越すると達成。</p><div id=modes></div></details>
-<article id=aaPanel><div><b>自動超越</b><small>画面表示中に条件を満たすと超越。自動転生もONなら5回で通常転生を止めてPtを貯めます。結晶核15個で自動超越と自動転生を停止。</small></div><button id=aa></button></article>
+<article id=aaPanel><div><b>自動超越</b><small>画面表示中、転生5回で自動転生を休止し、必要なPtを貯めて超越します。</small></div><button id=aa></button></article><article id="keepAPanel"><div><b>創世可能時の自動超越</b><small>継続すると結晶核15個以降も超越します。創世は手動です。</small></div><button id="keepA" class="limit" aria-label="創世可能時の自動超越も継続">停止</button></article>
 <article id=specialPanel><div><b id=specialName></b><small id=specialText></small></div><button id=experiment></button></article>
 <details id=starPanel><summary>生産機の限界突破</summary><p>★1 生産×2、★2 価格上昇率25→24%、★3 10台ごとの倍率を強化、★4 上からの供給×2、★5 さらに一段下にも同量を供給。第1機は★5でPt生産×5、第11機は★4で生産×2。</p><div id=stars></div></details>
 </div>
@@ -114,7 +114,7 @@ main.researchPage header span{font-size:0}main.researchPage header span:after{co
 <p id=msg role=status></p><small>端末のサイトデータを消すとバックアップも消えます。ファイルまたは保存コードを端末外にも残してください。</small>
 <h3>ゲーム内通知</h3><button id=notifyResearch></button>
 </div>
-</section><footer><span id=warn></span><span id=status></span>　v0.14.1</footer></div><nav aria-label="画面切替"><button class=active aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V10L9 6V10L15 6V10H21V20ZM7 15H8M12 15H13M17 15H18M17 10V3H20V10"/></svg>生産</button><button ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7H18L15 4M18 7L15 10M18 17H6L9 14M6 17L9 20"/></svg>自動化</button><button ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10A8 8 0 1 0 19 16M20 4V10H14M12 9V15M9 12H15"/></svg>転生</button><button ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H15M10 3V10L4 19Q3 21 6 21H18Q21 21 20 19L14 10V3M8 14H16"/></svg>研究</button><button ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6H20M4 12H20M4 18H20"/></svg>メニュー</button></nav>
+</section><footer><span id=warn></span><span id=status></span>　v0.15.0</footer></div><nav aria-label="画面切替"><button class=active aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V10L9 6V10L15 6V10H21V20ZM7 15H8M12 15H13M17 15H18M17 10V3H20V10"/></svg>生産</button><button ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7H18L15 4M18 7L15 10M18 17H6L9 14M6 17L9 20"/></svg>自動化</button><button ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10A8 8 0 1 0 19 16M20 4V10H14M12 9V15M9 12H15"/></svg>転生</button><button ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H15M10 3V10L4 19Q3 21 6 21H18Q21 21 20 19L14 10V3M8 14H16"/></svg>研究</button><button ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6H20M4 12H20M4 18H20"/></svg>メニュー</button></nav>
 <div id=toast hidden role=status></div><dialog id=away><small id=awayTime></small><h2 id=awayPt></h2><div id=awayList></div><small>獲得分は反映済みです。</small><button class=on onclick="this.closest('dialog').close()">続ける</button></dialog><dialog id=modal><h3 id=title></h3><p id=desc></p><div class=row><button onclick="this.closest('dialog').close()">閉じる</button><button class=on id=yes>転生する</button></div></dialog></main>
 <aside hidden id="saveNotice" style="position:fixed;top:env(safe-area-inset-top,0);left:3%;width:94%;background:#482423;color:white;z-index:2000;padding:10px;border:1px solid salmon;border-radius:12px;font-size:13px"><div id="saveReason"></div><button id="saveRescue">現在の状態を書出し</button><button id="saveReload">保存せず再読込</button><button onclick="this.parentNode.hidden=true">閉じる</button></aside>
 <script>
@@ -429,12 +429,13 @@ function snapshot(state){
  }))
 }
 function drawValid(v){
+ if(v?.keepGoing!==undefined&&(!Number.isInteger(v.keepGoing)||v.keepGoing<0||v.keepGoing>3))return false
  const a=v?.randomStudy
  return a===undefined||!!a&&typeof a.enabled==='boolean'&&Array.isArray(a.ranks)&&a.ranks.length===35&&a.ranks.every(x=>Number.isInteger(x)&&x>=-1&&x<=2)&&(!a.enabled||v.loop===-1&&(v.era>0||v.cores>=1))
 }
 function compatible(v){return drawValid(v)&&valid(v)&&!!v.stats&&!('schemaVersion' in v)}
 try{
- vault=DIG.createSaveStore({gameId:'infinity-incremental',appVersion:'0.14.1',validate:compatible,
+ vault=DIG.createSaveStore({gameId:'infinity-incremental',appVersion:'0.15.0',validate:compatible,
  legacy:{key,convert:()=>snapshot(s)}})
  const loaded=vault.load()
  let v=loaded.ok?loaded.record.payload:null
@@ -458,6 +459,12 @@ try{
  if(v)unpackState(v)
 }catch{stopWrite('ストレージ利用不可')}
 window.addEventListener('storage',e=>{
+ // A reloaded document may receive delayed writes from its outgoing page.
+ if(e.key!==null&&e.key!==key&&e.key!==prefix+'main')return
+ try{
+  if(e.storageArea!==localStorage)return
+  if(e.key!==null&&e.newValue!==localStorage.getItem(e.key))return
+ }catch{stopWrite('ストレージ利用不可');return}
  if(e.key===null||e.key===key||e.key===prefix+'main')stopWrite(e.key===key?'LEGACY_CHANGED':'CONFLICT')
 })
 
@@ -815,7 +822,7 @@ function confirmCopy(v){
  if(!compatible(v))throw Error()
  if(blocked){
  if(!vault||['CONFLICT','LEGACY_CHANGED','FUTURE_SCHEMA','OLD_SCHEMA','WRONG_GAME'].includes(blocked))throw Error()
- const incoming=JSON.stringify({format:'diveiigame.save',gameId:'infinity-incremental',appVersion:'0.14.1',schemaVersion:1,revision:1,savedAt:new Date().toISOString(),payload:v})
+ const incoming=JSON.stringify({format:'diveiigame.save',gameId:'infinity-incremental',appVersion:'0.15.0',schemaVersion:1,revision:1,savedAt:new Date().toISOString(),payload:v})
  const r=vault.importSave(incoming,{confirmed:true})
  if(!r.ok)throw Error(r.code)
  }else{
@@ -927,8 +934,28 @@ const ready=()=>!s.quest&&s.trial!==4&&s.r>=5&&s.t>=goalCore()
 function persist(){award();save();render()}
 
 function enter(id=1){sync();if(s.trial||s.quest||cleared(id)||!s.life||(id===7&&wins()<6))return;s.quest=id;fresh();persist();navigate(0);scrollBox.scrollTop=0}
-function ascend(){sync();if(!ready())return;if(s.trial)s.medals|=1<<(s.trial-1);s.trial=0;s.stats.asc++;s.cores++;s.r=0;if(s.cores>=15){s.aa=false;s.ar=false};fresh();persist()}
-function autoReset(){if($('away').open)return;if(s.trial||s.quest||$('modal').open)return;if(s.aa&&has(5)&&s.r>=5){if(ready()&&s.cores<15)ascend();return}if(s.ar&&s.life>=5&&!s.quest&&!ready()&&!$('modal').open&&reward()>=s.target)rebirth()}
+function ascend(){sync();if(!ready())return;if(s.trial)s.medals|=1<<(s.trial-1);s.trial=0;s.stats.asc++;s.cores++;s.r=0;if(atLimit()){s.aa=false;if(!keepR())s.ar=false};fresh();persist()}
+const keepR=()=>!!(s.keepGoing&1),keepA=()=>!!(s.keepGoing&2)
+const atLimit=()=>s.cores>=15&&!keepA()
+const autoAsc=()=>s.aa&&has(5)&&!atLimit()
+function autoReset(){
+ if($('away').open||s.trial||s.quest||$('modal').open)return
+ if(autoAsc()&&s.r>=5){if(ready())ascend();return}
+ if(s.ar&&s.life>=5&&(keepR()||!ready())&&reward()>=s.target)rebirth()
+}
+for(const [id,mask] of [['keepR',1],['keepA',2]]){
+ $(id).onclick=()=>{
+  s.keepGoing=(s.keepGoing??0)^mask
+  if(mask===2&&atLimit())s.aa=false
+  persist()
+ }
+}
+function limitView(id,keep){
+ const btn=$(id)
+ btn.textContent=keep?'継続':'停止'
+ btn.classList.toggle('on',keep)
+ btn.setAttribute('aria-pressed',String(keep))
+}
 
 $('target').value=s.target
 $('target').onchange=e=>{s.target=Math.min(999999,Math.max(1,Math.floor(+e.target.value||1)));e.target.value=s.target;save()}
@@ -982,7 +1009,7 @@ const modeRows=rows('modes',modes,i=>{
  ask('挑戦を中止？','制約を解除し、現周を続けます。','中止する',()=>{sync();s.trial=0;s.stats.round=null;persist()});return}
  ask(modes[i][0]+'に挑戦？','今周のPtと生産機を初期化します。'+modes[i][1]+'。'+(i===3?'目標到達後にここで受取。':'超越で達成。'),'挑戦する',()=>startMode(i))
 })
-$('aa').onclick=()=>{s.aa=!s.aa;persist()}
+$('aa').onclick=()=>{if(has(5)&&!atLimit()){s.aa=!s.aa;persist()}}
 $('convert').onclick=()=>{sync();if(s.power>=120){s.power-=120;s.bank+=60;persist()}}
 $('warp').onclick=warp
 const expCost=()=>1500*(s.special+1)
@@ -990,7 +1017,7 @@ $('experiment').onclick=()=>{sync();if(has(7)&&!s.finish&&s.power>=expCost()){s.
 $('genesis').onclick=()=>ask('創世で次の世界へ？','失うもの：Pt・生産機・周回・クリスタル・永久能力・全研究と資材・結晶核・設備・貯蔵時間・限界突破。残るもの：実績、両チャレンジ報酬、自動購入の解放と速度、通算転生数、超越機能の解放。資材研究は4枠になり、種類と自動化は再解放が必要です。自動転生と自動超越はOFFになります。','恩恵を確認',()=>ask('第'+(s.era+2)+'世界を始める？','創世1回ごとにPt生産×1e30、転生報酬＋50、研究速度×4（最短1秒）。リセットを実行します。','創世を実行',genesis))
 let cosKey=''
 function cosmos(){
- const k=[Math.floor(last/1000),s.cores,s.power|0,s.era,s.aa,s.trial,s.medals,s.quest,s.special,s.finish,s.bank|0,ready(),s.t>=12].join('/')
+ const k=[Math.floor(last/1000),s.cores,s.power|0,s.era,s.keepGoing,s.aa,s.trial,s.medals,s.quest,s.special,s.finish,s.bank|0,ready(),s.t>=12].join('/')
  if(k===cosKey)return;cosKey=k
  $('milestones').innerHTML=[[1,'結晶炉・時間貯蔵・資材研究3枠'],[2,'超越チャレンジ'],[3,'第11機'],[5,'自動超越'],[7,'特殊研究'],[10,'限界突破'],[15,'創世・資材研究4枠（創世には毎回15核必要）']].map(([n,label])=>'<p>'+((n===15?s.cores>=15:has(n))?'✓':'○')+' '+n+'回　'+label+'</p>').join('')
  $('cosmos').hidden=!has(1);$('epoch').hidden=!has(1)
@@ -1001,7 +1028,9 @@ function cosmos(){
  plantRows.forEach((f,i)=>f(['発電設備','生産設備','精製設備'][i]+' Lv.'+s.plant[i],['1核あたり +1 ⚡/秒','Pt生産 ×2','転生報酬 +1個'][i],'⚡ '+stepCost(i),s.power<stepCost(i)))
  for(const [id,n] of [['modePanel',2],['aaPanel',5],['specialPanel',7],['starPanel',10]])$(id).hidden=!has(n)
  modeRows.forEach((f,i)=>{const on=s.trial===i+1;f(modes[i][0],modes[i][1]+' ・ '+modes[i][2],medal(i)?'達成':on?(i===3&&s.t>=12?'受取':ready()?'超越':'中止'):'挑戦',!!(medal(i)||s.quest||s.trial&&!on))})
- $('aa').disabled=s.cores>=15;$('aa').textContent=s.aa?'ON':'OFF';$('aa').classList.toggle('on',s.aa)
+ $('keepAPanel').hidden=!has(5)
+ limitView('keepA',keepA())
+ $('aa').disabled=atLimit();$('aa').textContent=autoAsc()?'ON':'OFF';$('aa').classList.toggle('on',autoAsc())
  $('specialName').textContent='特殊研究・共鳴 Lv.'+s.special
  $('specialText').textContent=s.finish?'残り '+clock(Math.ceil((s.finish-last)/1000)):'独立枠・10分でPt生産 ×10'
  $('experiment').disabled=!!s.finish||s.power<expCost();$('experiment').textContent=s.finish?'進行中':'⚡ '+expCost()
@@ -1013,7 +1042,9 @@ function cosmos(){
 
 function lab(){if(activeMenu===2&&previousStats!==Math.floor(last/1000)){previousStats=Math.floor(last/1000);showStats()}
  $('ar').disabled=s.life<5;$('ar').textContent=s.ar?'ON':'OFF';$('ar').classList.toggle('on',s.ar)
- $('arInfo').textContent=s.life<5?'通算5回の転生で解放（現在'+s.life+'回）':'画面表示中のみ。挑戦中と超越可能時は停止。'
+ $('keepRPanel').hidden=s.life<5
+ limitView('keepR',keepR())
+ $('arInfo').textContent=s.life<5?'通算5回の転生で解放（現在'+s.life+'回）':'画面表示中のみ。挑戦中は停止。'
  if(!$('lab').hidden)drawTrials()
  $('core').textContent='結晶核 '+s.cores+' 個　×'+fmt(s.cores*L(3))
  $('ascInfo').textContent=(s.r>=5?'✓ ':'○ ')+'転生 '+s.r+' / 5回'
@@ -1165,8 +1196,8 @@ function treeView(){
 
 function render(){
  $('highest').textContent='第'+tiers();$('mult').hidden=fixed()||s.quest===4
- $('notice').textContent=s.quest?trials[s.quest-1][0]+' ・ '+(reward()?'目標到達！ 転生で報酬獲得':trials[s.quest-1][2]):ready()?'超越可能 ・ 自動転生休止中（転生タブ）':s.ar?'自動転生 ON ・ ◇'+s.target+'個以上':''
- if(s.aa&&s.r>=5&&!s.quest)$('notice').textContent='自動超越 ON ・ 超越条件までPtを蓄積中'
+ $('notice').textContent=s.quest?trials[s.quest-1][0]+' ・ '+(reward()?'目標到達！ 転生で報酬獲得':trials[s.quest-1][2]):ready()?(s.ar?(keepR()?'超越可能 ・ 自動転生を継続中':'超越可能 ・ 自動転生休止中'):'超越可能（転生タブ）'):s.ar?'自動転生 ON ・ ◇'+s.target+'個以上':''
+ if(autoAsc()&&s.r>=5&&!s.quest)$('notice').textContent=ready()?'自動超越 ON ・ 超越可能':'自動超越 ON ・ 超越条件までPtを蓄積中'
  if(s.trial)$('notice').textContent=modes[s.trial-1][0]+' ・ '+(s.trial===4&&s.t>=12?'転生タブで報酬受取':modes[s.trial-1][1])
  $('labTab').textContent=ready()?'超越可能':''
  if($('machines').parentElement.hidden&&$('tree').hidden)lab()
@@ -1328,7 +1359,7 @@ function readTransfer(text){
  const {game,state:v}=JSON.parse(text)
  if(game!=='Infinity-10'||!drawValid(v)||!valid(v)||!v.stats||v.time>Date.now()+60000)throw Error()
  for(const [k,x] of Object.entries(s)){
- if(['recent','p','t','stats','lot','budget'].includes(k))continue
+ if(['recent','p','t','stats','lot','budget','keepGoing'].includes(k))continue
  if(typeof x==='number'&&!Number.isFinite(v[k])||typeof x==='boolean'&&typeof v[k]!=='boolean')throw Error()
  }
  if(![...v.b,...v.l,...v.plant,...v.lv,...v.rare,...v.stars].every(x=>Number.isSafeInteger(x)&&x>=0)||![v.p,v.t].every(x=>x===null||Number.isFinite(x))||![v.loop,v.queue].every(x=>Number.isInteger(x)&&x>=-1&&x<35)||![v.gear,v.trial].every(x=>Number.isInteger(x)&&x>=0&&x<=4)||!['start','play','off','research','mat','bought','gems','asc'].every(k=>Number.isFinite(v.stats[k])))throw Error()
@@ -1454,9 +1485,9 @@ DIG.monitorUpdate({onStatus:async x=>{
  }else if(x==='CONTROLLED'){
  try{
  const ver=await (await fetch('./version.json')).json()
- if(ver.version!=='0.14.1'){stopWrite('バージョン不一致');stateLabel.textContent='更新を確認してください';return}
+ if(ver.version!=='0.15.0'){stopWrite('バージョン不一致');stateLabel.textContent='更新を確認してください';return}
  const list=await caches.keys()
- const expected='infinity-'+new URL('./',location.href).href+'-0.14.1'
+ const expected='infinity-'+new URL('./',location.href).href+'-0.15.0'
  if(!list.includes(expected))throw Error()
  const cache=await caches.open(expected)
  const hits=await Promise.all(['index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','version.json'].map(f=>cache.match(new URL(f,location.href).href)))
